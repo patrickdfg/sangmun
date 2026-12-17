@@ -80,7 +80,7 @@ X32 기본 사양(공식 제품 페이지 기준): 32개 MIDAS 프리앰프, 25�
   분배기에 들어가는 것으로 기록되어 있습니다.
 - `Multiview` HDMI 출력은 PGM·PVW·입력 4개를 한 화면에 보여 주는 모니터용입니다(분배기와 별개).
 
-### VS4 입출력 (매뉴얼 p.8, p.22 기준)
+### VS4 입출력 (매뉴얼 `2. Product Configuration` · `6. System Specification` 기준)
 
 | 구분 | 단자 |
 | --- | --- |
@@ -90,7 +90,7 @@ X32 기본 사양(공식 제품 페이지 기준): 32개 MIDAS 프리앰프, 25�
 | 제어 | `USB 2.0`(GUI 프로그램·펌웨어·로고 업데이트) |
 | 전원 | DC 7~14V 외부 어댑터, 소비전력 20W 이하 |
 
-### VS4 버튼과 조작 (매뉴얼 p.12~13)
+### VS4 버튼과 조작 (매뉴얼 `3. Interface Function Keys` 기준)
 
 | 버튼 | 하는 일 |
 | --- | --- |
@@ -115,17 +115,20 @@ X32 기본 사양(공식 제품 페이지 기준): 32개 MIDAS 프리앰프, 25�
 원본: [`manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf`](manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf)
 (LUMANTEK 공식, Rev 2.2.0 / 2019년 3월, 24쪽)
 
-| 알고 싶은 것 | 매뉴얼 위치 |
+| 알고 싶은 것 | 매뉴얼에서 찾을 영문 제목 |
 | --- | --- |
-| 제품 구성·액세서리 | 2. Product Configuration (p.8~9) |
-| 전·후면 단자 | p.8 |
-| 멀티뷰 화면 구성(레벨미터 읽는 법) | 3. Interface (p.10) |
-| LCD 표시 항목·전환 효과·해상도 | p.11 |
-| 버튼 기능 | p.12~13 |
-| PIP·로고·키(크로마/루마) | p.14~17 |
-| 오디오 메뉴 | p.18~19 |
-| 시스템 설정 | p.20~21 |
-| 사양 | p.22 |
+| 제품 구성·액세서리, 전·후면 단자 이름 | `2. Product Configuration` (앞·뒷면 사진) |
+| 멀티뷰 화면 구성, 레벨미터 읽는 법 | `3. Interface` — `HDMI Multiview Layout`, `Monitoring` |
+| LCD 표시 항목(전환 효과 0~17, 시간, 해상도) | `3. Interface` — `Screen transition effects` / `System Resolutions` |
+| 버튼 기능 | `3. Interface Function Keys` |
+| 전환 방법(TAKE·WIPE·MIX·CUT·T-Bar) | `TRANSITION keys`, `T-BAR` |
+| PIP·로고·키(크로마/루마) | `PICTURE IN PICTURE (PIP)`, `Chroma Screen`, `Luma Screen`, `CHROMA Key Mode`, `LUMA Key Mode` |
+| 화면 구성도 | `Screen` |
+| 사양(입출력·해상도·전원) | `6. System Specification` |
+| 서비스 연락처 | 맨 뒤 `LUMANTEK CUSTOMER SERVICES` — gs@lumantek.com, 02-6947-7422 |
+
+> 이 PDF는 글자 대부분이 그림으로 들어 있어 PDF 검색(Ctrl+F)이 잘 되지 않습니다.
+> 24쪽짜리라 쪽을 넘기며 위 영문 제목을 눈으로 찾는 편이 빠릅니다.
 
 ## 아직 기록되지 않은 것 (채워 넣을 목록)
 
