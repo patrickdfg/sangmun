@@ -1,7 +1,7 @@
 # 음향
 
 방송실 음향 라인과 영상 송출 라인을 정리한 문서입니다.
-장비 매뉴얼 원본은 [`manuals/`](manuals/) 폴더에 있습니다.
+장비 매뉴얼 원본은 [`manuals/`](manuals/) 폴더에 있습니다. X32와 VS4는 **한글 매뉴얼**도 함께 넣어 두었습니다.
 
 ## 원문 기록 (전달받은 그대로)
 
@@ -40,9 +40,17 @@
 > 버스 1~8의 배정은 전달받은 원문 그대로입니다. X32는 버스가 16개까지 있으므로 9~16번의 사용 여부는
 > 아직 기록되지 않았습니다. 페이더 값·게인·이펙트·DCA 등 세부 설정도 미기록입니다.
 
+### X32 매뉴얼
+
+| 언어 | 파일 | 내용 |
+| --- | --- | --- |
+| 🇰🇷 한글 | [`manuals/X32_한글매뉴얼.pdf`](manuals/X32_한글매뉴얼.pdf) | **X32 사용자 한글 매뉴얼** — 한국 공식 수입사 (주)아빅스 배포본, 18쪽 |
+| 🇬🇧 영문 | [`manuals/X32_user_manual_EN.pdf`](manuals/X32_user_manual_EN.pdf) | User Manual (원문), 75쪽, behringer.com 공식 배포본 |
+
 ### X32 매뉴얼에서 바로 찾아볼 곳
 
-원본: [`manuals/X32_user_manual_EN.pdf`](manuals/X32_user_manual_EN.pdf) (영문, 75쪽, behringer.com 공식 배포본)
+아래 쪽 번호는 **영문 원문(75쪽)** 기준입니다. 한글 매뉴얼(18쪽)은 패널 명칭(Callouts) 부분을 옮긴 것이라,
+씬·라우팅 같은 심화 내용은 영문 원문의 해당 쪽을 함께 보세요.
 
 | 알고 싶은 것 | 매뉴얼 위치 |
 | --- | --- |
@@ -110,10 +118,17 @@ X32 기본 사양(공식 제품 페이지 기준): 32개 MIDAS 프리앰프, 25�
 - 켤 때 시스템 해상도가 입력과 다르면 입력이 스케일러를 거쳐 맞춰집니다. 화면이 안 뜨면
   **입력 해상도와 시스템 해상도 차이**를 먼저 확인하세요.
 
+### VS4 매뉴얼
+
+| 언어 | 파일 | 내용 |
+| --- | --- | --- |
+| 🇰🇷 한글 | [`manuals/Lumantek_ez-Pro_VS4_한글매뉴얼.pdf`](manuals/Lumantek_ez-Pro_VS4_한글매뉴얼.pdf) | **ez-Pro VS4 제품 매뉴얼(한글)** — 루먼텍 국내 공식 배포, Revision 2.2.0 / 2020년 10월, 26쪽 |
+| 🇬🇧 영문 | [`manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf`](manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf) | Operation Manual (원문) — LUMANTEK 공식, Rev 2.2.0 / 2019년 3월, 24쪽 |
+
 ### VS4 매뉴얼에서 바로 찾아볼 곳
 
-원본: [`manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf`](manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf)
-(LUMANTEK 공식, Rev 2.2.0 / 2019년 3월, 24쪽)
+아래 영문 제목은 **영문 원문** 기준입니다. 한글 매뉴얼도 같은 순서(제품 구성 → 인터페이스 → 화면 → 사양)로 되어 있어
+한글 쪽을 먼저 보고, 그림이 필요한 부분만 영문 원문을 보면 됩니다.
 
 | 알고 싶은 것 | 매뉴얼에서 찾을 영문 제목 |
 | --- | --- |

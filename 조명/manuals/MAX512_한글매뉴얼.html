@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAX512 무빙라이트 컨트롤러 — 한글 매뉴얼 (상문 방송실 정리본)</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1a1f26;--muted:#5c6673;--line:#e2e7ed;--brand:#8a4b00;--brand2:#b45309;--accent:#fff8ec;--trouble:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:#155e75;text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#eef1f5;border:1px solid #e2e7ed;border-radius:5px;padding:.05em .34em}
+pre{background:#111820;color:#e7edf3;border-radius:10px;padding:13px 15px;overflow-x:auto;font-size:14px;line-height:1.7;margin:10px 0}
+pre code{background:none;border:0;padding:0;color:inherit}
+header.top{background:linear-gradient(160deg,#7c2d12 0%,#4a1d08 100%);color:#fdf6ee;padding:24px 20px 20px}
+.wrap{max-width:980px;margin:0 auto}
+header.top .tag{display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:12.5px;color:#f6e3cf;margin-bottom:9px}
+header.top h1{margin:0 0 6px;font-size:clamp(21px,4.2vw,28px);line-height:1.3;letter-spacing:-.02em}
+header.top p{margin:0;color:#e8cdb2;font-size:14.5px}
+.backbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.backbar .wrap{display:flex;gap:14px;align-items:center;padding:9px 16px;font-size:14px;flex-wrap:wrap}
+.backbar a{font-weight:650}
+main{padding:20px 16px 56px}
+main .wrap{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px -12px rgba(16,24,40,.2);padding:20px}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{color:var(--brand2);margin-right:8px}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+h3{font-size:16.5px;margin:24px 0 8px}
+h4{font-size:14.5px;margin:16px 0 6px;color:#33404e}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}li{margin:4px 0}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px 16px;font-size:14.5px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f7fa;font-size:13.5px;font-weight:700;color:#33404e;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.note{border-left:4px solid #c4cfda;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#3b4756}
+.note.warn{border-left-color:#e0a800;background:#fffbeb;color:#6b4d00}
+.note.danger{border-left-color:var(--trouble);background:#fef2f2;color:#7f1d1d}
+.note.info{border-left-color:#0e7490;background:#ecfeff;color:#155e75}
+.steps{counter-reset:s;list-style:none;padding-left:0}
+.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:7px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.15em;width:23px;height:23px;border-radius:50%;background:#fff1e0;color:#8a4b00;border:1px solid #f0d3ae;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.lcd{display:inline-block;background:#111820;color:#7ef0a8;font-family:ui-monospace,monospace;border-radius:7px;padding:8px 12px;font-size:13.5px;line-height:1.5;margin:6px 0;white-space:pre}
+.kbd{display:inline-block;border:1px solid #c9d3de;border-bottom-width:2px;border-radius:6px;background:#f7f9fb;padding:0 .38em;font-size:.9em;font-weight:700}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;background:#f4f6f8;border:1px solid var(--line);color:#5c6673}
+.pill.sug{background:#eff8ff;border-color:#c8e3f7;color:#12587a}
+footer.ft{color:var(--muted);font-size:13.5px;text-align:center;padding:4px 12px 0}
+@media print{body{background:#fff}.backbar{display:none}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">조명 · 한글 정리본</span>
+    <h1>MAX512 무빙라이트 컨트롤러 — 한글 매뉴얼</h1>
+    <p>Net.DO MAX512 DMX 조명 콘솔 · 상문 방송실용으로 한국어로 정리한 문서</p>
+  </div>
+</header>
+
+<div class="backbar">
+  <div class="wrap">
+    <a href="../../index.html">← 상문 방송실 매뉴얼</a>
+    <a href="NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">원문 매뉴얼(영문 PDF)</a>
+    <a href="../../index.html#lighting">조명 섹션</a>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <section class="card">
+    <h2>이 문서에 대해</h2>
+    <p>상문 방송실 조명 컨트롤러는 <strong>Net.DO MAX512</strong>입니다. 제조사(Net.DO)와 국내 유통사는
+      <strong>한국어 매뉴얼을 배포하지 않습니다</strong>(중국어판·영문판만 있음). 그래서 제조사 공식 영문 매뉴얼
+      <em>MAX512 Moving Light Controller User Manual, Version 3.9</em>를 바탕으로, 방송실에서 실제로 쓰는 순서대로
+      한국어로 정리했습니다.</p>
+    <ul>
+      <li>이 문서는 <strong>제조사 공식 한국어판이 아니라 정리본</strong>입니다. 법적 효력이나 제조사 보증과는 무관합니다.</li>
+      <li>원문 그대로의 문구·도면·그림은 <a href="NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">NetDO_MAX512_manual_EN.pdf</a>(영문 29쪽)에 있습니다. 수치나 동작이 미묘하게 다르면 원문이 우선입니다.</li>
+      <li>버튼 이름은 본체에 인쇄된 <strong>영문 표기 그대로</strong> 적었습니다(<code>PROGRAM</code>, <code>SCENE</code>, <code>STEP +</code> 등). 본체에서 그 글자를 찾으면 됩니다.</li>
+      <li>기기 표기는 자료마다 <code>MAX512</code> / <code>MAX-512</code>로 섞여 있습니다. 같은 기기입니다.</li>
+    </ul>
+
+    <h3>목차</h3>
+    <div class="toc">
+      <a href="#s1">1. 한눈에 보기(사양)</a>
+      <a href="#s2">2. 패널과 단자</a>
+      <a href="#s3">3. 처음 켜고 확인하기</a>
+      <a href="#s4">4. 조명기구 DMX 주소·X/Y 설정</a>
+      <a href="#s5">5. 매뉴얼 모드(기구 직접 조작)</a>
+      <a href="#s6">6. 씬(Scene) 만들기·부르기</a>
+      <a href="#s7">7. 체이스(Chase) 만들기·실행</a>
+      <a href="#s8">8. 셰이프(Shape) — 자동 움직임</a>
+      <a href="#s9">9. MEM-CARD 저장·불러오기</a>
+      <a href="#s10">10. 데이터 초기화(공장 초기화)</a>
+      <a href="#s11">11. 상문 방송실 적용 메모</a>
+      <a href="#s12">12. 안 될 때 점검표</a>
+      <a href="#s13">13. 영문 매뉴얼 대조표</a>
+    </div>
+  </section>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>한눈에 보기</h2>
+    <p class="lead">DMX512 콘솔 한 대로 무빙라이트(무대 조명) 최대 30대를 제어합니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>DMX 규격</td><td>DMX512/1990, <strong>512채널</strong>, 출력 2포트(광절연, 두 포트 내용 동일)</td></tr>
+          <tr><td>제어 가능 기구</td><td>최대 <strong>30대</strong>, 기구당 최대 <strong>32채널</strong></td></tr>
+          <tr><td>씬(Scene)</td><td>직접 부를 수 있는 씬 <strong>30개</strong> (A1~A15, B1~B15)</td></tr>
+          <tr><td>체이스(Chase)</td><td><strong>30개</strong> 프로그램, 프로그램당 최대 <strong>100스텝</strong></td></tr>
+          <tr><td>동시 실행</td><td>체이스 <strong>6개</strong> + 씬 <strong>30개</strong>까지 동시 실행</td></tr>
+          <tr><td>체이스 속도</td><td>0.03초 ~ 180초 / 스텝</td></tr>
+          <tr><td>체이스 트리거</td><td>Auto(자동) · Music(음악 동기) · Swing(수동 박자)</td></tr>
+          <tr><td>셰이프(자동 움직임)</td><td>생성기 <strong>50개</strong>(원·8자·직선·사각형·삼각형 등)</td></tr>
+          <tr><td>저장 매체</td><td>MEM-CARD 슬롯(카드 1장당 파일 2개, 파일 하나에 전체 데이터)</td></tr>
+          <tr><td>음악 동기 입력</td><td>1/4“(6.35mm) 언밸런스 모노, 라인 레벨 −10dB~+10dB (아무것도 꽂지 않으면 MIC 입력)</td></tr>
+          <tr><td>표시</td><td>백라이트 LCD</td></tr>
+          <tr><td>전원</td><td>AC 90~250V, 50/60Hz, 소비전력 5W (스위칭 전원·과부하 보호)</td></tr>
+          <tr><td>크기</td><td>485 × 267 × 85 mm (19인치 랙 규격)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note info">
+      <b>씬 · 체이스 · 스텝이 뭔가요</b>
+      <ul style="margin-bottom:0">
+        <li><strong>씬(Scene)</strong> — 조명 상태 한 장면을 통째로 저장한 것. “설교” 씬, “찬양” 씬처럼 부른다.</li>
+        <li><strong>체이스(Chase)</strong> — 여러 장면(스텝)을 순서대로 자동 재생하는 것. 색이 돌아가거나 조명이 움직이는 효과.</li>
+        <li><strong>스텝(Step)</strong> — 체이스를 이루는 낱개 장면.</li>
+        <li><strong>HTP(Highest Takes Precedence)</strong> — 씬·체이스를 여러 개 동시에 켜면, 같은 채널은 <strong>가장 높은 값</strong>이 이긴다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>패널과 단자</h2>
+
+    <h3>앞면 — 키</h3>
+    <h4>구역 선택 · 숫자</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">FIXTURE (A)</span> <span class="kbd">(B)</span></td><td>매뉴얼 모드(기구 직접 조작). 숫자키 1~15로 기구 선택. (A)는 1~15번 기구, (B)는 16~30번 기구</td></tr>
+          <tr><td><span class="kbd">SCENE (A)</span> <span class="kbd">(B)</span></td><td>씬 모드. 숫자키로 씬 A1~A15 / B1~B15를 부르거나 저장</td></tr>
+          <tr><td><span class="kbd">CHASE (A)</span> <span class="kbd">(B)</span></td><td>체이스 모드. 숫자키로 체이스 A1~A15 / B1~B15 선택</td></tr>
+          <tr><td><span class="kbd">1</span>~<span class="kbd">15</span></td><td>지금 들어와 있는 모드에 따라 기구·씬·체이스 번호가 된다. 램프가 켜져 있으면 그 대상이 출력 중</td></tr>
+          <tr><td><span class="kbd">TYPE</span></td><td>숫자키 작동 방식 변경 — <strong>Latch</strong>(여러 개 동시 유지) / <strong>Swop</strong>(하나만) / <strong>Flash</strong>(누르는 동안만 켜짐)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      숫자키는 <strong>상태에 따라 TYPE 선택이 제한</strong>됩니다. 체이스·씬은 Latch/Swap/Flash 모두 되지만,
+      <strong>기구(FIXTURE) 상태에서는 Latch만</strong> 됩니다.
+    </div>
+
+    <h4>실행 · 효과</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">MODE</span></td><td>체이스 트리거 모드 변경(누를 때마다 Auto → Swing → Music 순환). 체이스마다 따로 지정됨</td></tr>
+          <tr><td><span class="kbd">◀ SWING ▶</span></td><td>체이스 진행 <strong>방향</strong> 변경. Swing 모드에서는 이 키를 치는 박자에 맞춰 체이스가 돈다</td></tr>
+          <tr><td><span class="kbd">TIME</span></td><td>누른 뒤 X/Y 휠로 현재 체이스의 <strong>Speed%</strong>(X) · <strong>Cross%</strong>(Y) 조정</td></tr>
+          <tr><td><span class="kbd">BLACKOUT</span></td><td>모든 조명을 0으로 (블랙아웃). <strong>공연 중 사고 때 가장 먼저 누르는 키</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>편집</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">PROGRAM</span></td><td>편집 상태 들어가기(램프 깜박임). 다시 누르면 편집에서 나옴. <em>실행 중에 3초간 누르고 있으면 FADE 모드 전환</em></td></tr>
+          <tr><td><span class="kbd">COPY</span> <span class="kbd">DELETE</span></td><td>체이스 편집 상태에서 스텝 복사·붙여넣기·삭제</td></tr>
+          <tr><td><span class="kbd">− STEP +</span></td><td>체이스 편집 시 현재 <strong>스텝 번호</strong> 변경</td></tr>
+          <tr><td><span class="kbd">CLEAR</span></td><td>매뉴얼 모드의 수동 조작을 <strong>저장하지 않고</strong> 취소</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>셰이프(움직임)</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">PLAY</span></td><td>셰이프 실행 / 셰이프 편집 상태 들어가기</td></tr>
+          <tr><td><span class="kbd">STOP</span></td><td>모든 셰이프 정지 → 조명이 X/Y <strong>원점(origin)</strong>으로 돌아감</td></tr>
+          <tr><td><span class="kbd">Speed / Size</span></td><td>셰이프 <strong>속도%(sp)</strong>·<strong>크기%(si)</strong> 조정</td></tr>
+          <tr><td><span class="kbd">Offset / Dir</span></td><td>셰이프 <strong>위상차%(of)</strong>·<strong>방향(dir)</strong> 조정</td></tr>
+          <tr><td><span class="kbd">VIEW</span></td><td>지금 어떤 셰이프 생성기가 쓰이고 있는지 LCD로 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>데이터</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>키</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">SAVE</span></td><td>콘솔 데이터 → MEM-CARD로 저장</td></tr>
+          <tr><td><span class="kbd">LOAD</span></td><td>MEM-CARD → 콘솔로 불러오기</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>페이더 · 휠</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>조작부</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><strong>CH1~CH16 페이더</strong></td><td>선택한 기구의 채널 1~16 값을 올리고 내린다. 옆의 <code>17→32</code> 키를 누르면 같은 페이더가 채널 17~32를 담당</td></tr>
+          <tr><td><strong>X 휠</strong></td><td>기구의 <strong>좌우(PAN)</strong> 움직임. 값 범위 0~999</td></tr>
+          <tr><td><strong>Y 휠</strong></td><td>기구의 <strong>상하(TILT)</strong> 움직임. 값 범위 0~999</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      X/Y가 휠 제어로 넘어가면 <strong>해당 채널의 페이더는 자동으로 잠깁니다.</strong> 그때는 휠로만 X/Y 위치가 바뀝니다.
+      휠은 빠르게 돌릴수록 값이 크게 움직이는 방식(dead-band)입니다 — 조금씩 맞출 때는 천천히.
+    </div>
+
+    <h3>뒷면 — 단자</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>단자</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td><code>AC power input</code></td><td>AC 90~250V. <strong>접지(보호접지) 필수</strong></td></tr>
+          <tr><td><code>VGA PORT (CRT/LCD)</code></td><td>외부 모니터 연결용</td></tr>
+          <tr><td><code>DMX512 (PORT1) / (PORT2)</code></td><td>광절연 DMX512 출력 2포트. <strong>두 포트의 출력 내용은 같습니다</strong>(분배용으로 씀). 핀1=쉴드(그라운드), 핀2=음극(−), 핀3=양극(+)</td></tr>
+          <tr><td><code>AUDIO INPUT</code></td><td>1/4“ 모노 잭, 라인 레벨 0dB. 음악 동기(Music) 트리거용</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>처음 켜고 확인하기</h2>
+    <p class="lead">예배 전에 이 순서만 확인해도 절반은 막습니다.</p>
+    <ol class="steps">
+      <li><strong>전원·접지</strong> — 전원 케이블이 접지된 콘센트에 꽂혀 있는지. (감전·노이즈 방지)</li>
+      <li><strong>LCD 확인</strong> — 부팅할 때 LCD에 뜨는 <strong>모델명과 소프트웨어 버전</strong>을 본다. 이 화면이 기기 확인의 기준입니다.</li>
+      <li><strong>DMX 케이블</strong> — 콘솔 <code>DMX512</code> 출력 → 1번 기구 <code>DMX IN</code> → <code>DMX OUT</code> → 다음 기구 순서로 데이지체인. <strong>마이크 케이블(2·3번이 반대)로 대체하지 않는다.</strong></li>
+      <li><strong>종단 저항</strong> — 라인 맨 끝 기구의 <code>DMX OUT</code>에 <strong>120Ω 종단</strong>을 꽂는다. 없으면 화면이 떨리거나 일부 기구가 안 먹는다.</li>
+      <li><strong>블랙아웃 해제</strong> — <span class="kbd">BLACKOUT</span>이 켜져 있으면 모든 조명이 0이다. 먼저 해제.</li>
+      <li><strong>페이더</strong> — 마스터·채널 페이더가 0이 아닌지. 조명이 안 켜질 때 <strong>가장 먼저</strong> 볼 곳.</li>
+      <li><strong>기구 주소</strong> — 기구마다 DMX 시작 주소가 콘솔 설정과 맞는지(4장).</li>
+    </ol>
+    <div class="note warn">
+      콘솔은 정밀 전자 장비입니다. 먼지·습기·직사광을 피하고, 케이블을 뽑기 전에 <span class="kbd">BLACKOUT</span>으로
+      조명을 내려 두면 램프·기구에 무리가 적습니다.
+    </div>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>조명기구 DMX 주소·X/Y 설정</h2>
+    <p class="lead">콘솔이 “몇 번 기구가 어느 주소에서 시작해서 몇 채널을 쓰는지” 아는 단계입니다. 여기가 틀리면 아무리 페이더를 올려도 엉뚱한 조명이 켜집니다.</p>
+
+    <h3>4-1. 고정 배정(공장 기본값)</h3>
+    <p>초기 상태는 <strong>기구 30대 × 기구당 16채널</strong>로 잡혀 있습니다. 기구의 주소 스위치를 아래 값에 맞추면 콘솔 설정을 건드리지 않아도 됩니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>기구</th><th>DMX 시작 주소</th><th>기구</th><th>DMX 시작 주소</th></tr></thead>
+        <tbody>
+          <tr><td>A1</td><td>1</td><td>B1</td><td>241</td></tr>
+          <tr><td>A2</td><td>17</td><td>B2</td><td>257</td></tr>
+          <tr><td>A3</td><td>33</td><td>B3</td><td>273</td></tr>
+          <tr><td>A4</td><td>49</td><td>B4</td><td>289</td></tr>
+          <tr><td>A5</td><td>65</td><td>B5</td><td>305</td></tr>
+          <tr><td>A6</td><td>81</td><td>B6</td><td>321</td></tr>
+          <tr><td>A7</td><td>97</td><td>B7</td><td>337</td></tr>
+          <tr><td>A8</td><td>113</td><td>B8</td><td>353</td></tr>
+          <tr><td>A9</td><td>129</td><td>B9</td><td>369</td></tr>
+          <tr><td>A10</td><td>145</td><td>B10</td><td>385</td></tr>
+          <tr><td>A11</td><td>161</td><td>B11</td><td>401</td></tr>
+          <tr><td>A12</td><td>177</td><td>B12</td><td>417</td></tr>
+          <tr><td>A13</td><td>193</td><td>B13</td><td>433</td></tr>
+          <tr><td>A14</td><td>209</td><td>B14</td><td>449</td></tr>
+          <tr><td>A15</td><td>225</td><td>B15</td><td>465</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <strong>16채널 간격</strong>으로 나열한 표입니다(A1=1, A2=17 → 16칸씩). 기구가 16채널보다 적으면 그만큼 빈 채널이 생기지만,
+      이 표를 그대로 쓰는 것이 가장 사고가 적습니다.
+    </div>
+
+    <h3>4-2. 채널 수·주소를 직접 바꾸기(동적 배정)</h3>
+    <p>기구마다 채널 수가 다르면 콘솔에 그 값을 알려 줘야 합니다. 최대 30대, 기구당 최대 32채널.</p>
+    <ol class="steps">
+      <li><span class="kbd">PROGRAM</span>을 눌러 편집 상태로 (램프 켜짐).</li>
+      <li><span class="kbd">FIXTURE (A)</span> 또는 <span class="kbd">(B)</span>를 <strong>두 번</strong> 눌러 기구 설정 상태로.</li>
+      <li>숫자키 <code>1~15</code>로 설정할 기구를 고른다.</li>
+      <li><strong>X 휠</strong>로 항목을 이동(항목이 여러 페이지라 [ ]가 좌/우 끝으로 가면 옆 페이지로 넘어감).</li>
+      <li><strong>Y 휠</strong>로 값을 바꾼다.</li>
+      <li>다른 기구도 3~5를 반복.</li>
+      <li><span class="kbd">PROGRAM</span>을 눌러 편집에서 나온다.</li>
+    </ol>
+    <p>LCD에 이렇게 보입니다.</p>
+    <div class="lcd">P-FIXTURE:   (A02)
+addr = 013   ch [ 12 ]  →</div>
+    <p style="font-size:14.5px;color:var(--muted)">→ <code>addr</code> = 이 기구의 DMX 시작 주소, <code>ch</code> = 이 기구가 쓰는 채널 수. (예: A02 기구가 12채널을 쓰고 주소 13에서 시작)</p>
+
+    <h3>4-3. X/Y(팬·틸트) 채널 지정</h3>
+    <p>X/Y 휠과 셰이프·크로스 효과를 쓰려면 <strong>각 기구의 X채널·Y채널 번호</strong>를 콘솔에 넣어야 합니다. 위 4-2와 같은 화면에서 항목을 넘기면 나옵니다.</p>
+    <div class="lcd">P-FIXTURE:
+&lt;-  X [05]   Y = 07</div>
+    <p style="font-size:14.5px;color:var(--muted)">→ X축이 5번 채널, Y축이 7번 채널. 기구의 채널 목록(기구 설명서)에서 팬/틸트가 몇 번 채널인지 확인해 넣습니다.</p>
+    <div class="note warn">
+      <strong>채널 수(ch)를 바꾸면 그 뒤 기구들의 시작 주소가 밀립니다.</strong> 바꾼 뒤에는 기구마다 주소가 제대로 맞는지 다시 확인하세요.
+      채널 합계가 512를 넘으면 콘솔이 초과분을 자동으로 막습니다(그 기구는 반응하지 않음).
+    </div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>매뉴얼 모드 — 기구를 직접 조작하기</h2>
+    <p class="lead">씬을 저장하기 전에, 조명을 직접 움직여 원하는 장면을 만드는 단계입니다. 씬·체이스 편집의 기본이기도 합니다.</p>
+    <ol class="steps">
+      <li><span class="kbd">FIXTURE (A)</span> 또는 <span class="kbd">(B)</span>를 눌러 매뉴얼 모드로.</li>
+      <li>숫자키 <code>1~15</code>로 기구 선택(여러 개 선택 가능).</li>
+      <li><strong>CH1~CH16 페이더</strong>로 채널 값(밝기·색 등), <strong>X/Y 휠</strong>로 위치를 맞춘다. 셰이프도 이때 함께 부를 수 있다.</li>
+      <li>선택한 기구의 숫자키를 <strong>다시 누르면</strong> 그 기구는 ‘남은 상태’(램프 느리게 깜박)로 빠지고 값이 유지된다.</li>
+      <li>다른 기구도 2~4를 반복.</li>
+    </ol>
+    <div class="note">
+      <strong>한 번에 한 종류의 기구만</strong> 수동 설정할 수 있습니다. 다른 종류를 고르면 콘솔이 그 종류로 넘어가고, 앞서 잡던 기구들은
+      ‘남은 상태’로 값만 유지됩니다(램프가 느리게 깜박임). 그 키를 다시 누르면 선택 상태로 돌아옵니다.
+    </div>
+    <h3>수동 조작 취소</h3>
+    <p>매뉴얼 모드에서 <span class="kbd">CLEAR</span>를 누르면 <strong>채널 값을 저장하지 않고</strong> 수동 조작을 취소합니다.</p>
+    <div class="note warn">
+      매뉴얼 모드로 들어가면 그 기구는 <strong>지금 돌고 있는 씬·체이스에서 자동으로 빠집니다.</strong>
+      예배 중에 실수로 FIXTURE를 누르면 그 조명만 씬에서 떨어져 나오니 주의하세요. 되돌리려면 씬을 다시 부르면 됩니다.
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>씬(Scene) 만들기 · 부르기</h2>
+    <p class="lead">지금 만들어 둔 조명 상태를 번호 하나에 저장합니다. 30개까지.</p>
+
+    <h3>저장하기</h3>
+    <ol class="steps">
+      <li>매뉴얼 모드에서 기구를 골라 밝기·색·X/Y·셰이프를 원하는 상태로 만든다.</li>
+      <li><span class="kbd">PROGRAM</span>을 눌러 편집 상태로(램프 깜박임).</li>
+      <li><span class="kbd">SCENE (A)</span> 또는 <span class="kbd">(B)</span>를 눌러 씬 선택 상태로.</li>
+      <li>저장할 번호의 숫자키를 누른다.</li>
+      <li>저장이 끝나면 콘솔이 편집 상태에서 자동으로 나온다.</li>
+    </ol>
+    <p><strong>예:</strong> 지금 상태를 씬 A10에 저장하려면 <span class="kbd">PROGRAM</span> → <span class="kbd">SCENE (A)</span> → <span class="kbd">10</span>. 끝.</p>
+
+    <h3>부르기(실행)</h3>
+    <ol class="steps">
+      <li><span class="kbd">SCENE (A)</span>로 씬 A 그룹(또는 <span class="kbd">(B)</span>)에 들어간다.</li>
+      <li>원하는 숫자키를 누른다. (예: <span class="kbd">1</span> → 씬 A1)</li>
+    </ol>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>숫자키 상태</th><th>동작</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Swop</strong></td><td>한 번에 <strong>씬 하나만</strong> 켜진다(다른 씬은 꺼짐)</td></tr>
+          <tr><td><strong>Latch</strong></td><td>여러 씬을 <strong>동시에</strong> 켤 수 있다</td></tr>
+          <tr><td><strong>Flash</strong></td><td>누르고 있는 동안만 켜지고, 떼면 꺼진다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:14.5px">상태는 <span class="kbd">TYPE</span>으로 바꿉니다. 예를 들어 씬 B5·B6·B7을 동시에 켜려면
+      <span class="kbd">SCENE (B)</span> → <span class="kbd">TYPE</span>(Latch로) → <span class="kbd">5</span> <span class="kbd">6</span> <span class="kbd">7</span>.</p>
+
+    <h3>씬 복사</h3>
+    <p>이미 만든 씬을 다른 번호로 복사해 조금만 고치는 편이 빠릅니다.</p>
+    <p><strong>예:</strong> 씬 A2를 A10으로 복사 — ① 먼저 씬 A2를 불러 화면에 띄운다. ② <span class="kbd">PROGRAM</span> → <span class="kbd">SCENE (A)</span> → <span class="kbd">10</span>. 끝.</p>
+  </section>
+
+  <section class="card" id="s7">
+    <h2><span class="num">7</span>체이스(Chase) 만들기 · 실행</h2>
+    <p class="lead">여러 장면을 순서대로 자동 재생합니다. 30개 프로그램, 프로그램당 최대 100스텝.</p>
+
+    <h3>만들기</h3>
+    <ol class="steps">
+      <li><span class="kbd">PROGRAM</span>을 눌러 편집 상태로(램프 깜박).</li>
+      <li><span class="kbd">CHASE (A)</span> 또는 <span class="kbd">(B)</span>로 그룹 선택.</li>
+      <li>숫자키 <code>1~15</code>로 만들 체이스 번호 선택. (비어 있으면 LCD에 <code>step is empty!</code> 표시)</li>
+      <li><span class="kbd">STEP +</span>를 눌러 스텝을 하나 추가한다.</li>
+      <li>숫자키로 기구를 고르고 매뉴얼 모드 방식으로 그 스텝의 채널 값을 만든다(셰이프도 사용 가능).</li>
+      <li>4~5를 반복해 다음 스텝을 만든다.</li>
+      <li><span class="kbd">PROGRAM</span>으로 편집에서 나온다.</li>
+    </ol>
+    <p>LCD에 이렇게 보입니다.</p>
+    <div class="lcd">P-CHASE:   (A10)
+tol = 001     st [ * 1 ]</div>
+    <p style="font-size:14.5px;color:var(--muted)">→ <code>tol</code> = 전체 스텝 수, <code>st</code> = 현재 스텝(<code>*</code>는 마지막 스텝이라는 표시).</p>
+    <div class="note">
+      <span class="kbd">STEP +</span>로 스텝을 추가하면 <strong>앞 스텝 내용이 그대로 복사</strong>되어 새 스텝이 생깁니다.
+      그래서 값 몇 개만 바꿔 다음 장면을 만드는 식으로 빠르게 만들 수 있습니다. <span class="kbd">− STEP +</span>로 스텝을 골라 이동합니다.
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>하고 싶은 것</th><th>방법</th></tr></thead>
+        <tbody>
+          <tr><td>스텝 복사</td><td>복사할 스텝을 고른 뒤 <span class="kbd">COPY</span> → 붙여넣을 스텝 번호 선택</td></tr>
+          <tr><td>스텝 삭제</td><td><span class="kbd">DELETE</span> (계속 누르고 있으면 연속 삭제)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>실행</h3>
+    <ol class="steps">
+      <li><span class="kbd">CHASE (A)</span>로 그룹에 들어간다.</li>
+      <li>숫자키로 체이스를 켠다. (예: <span class="kbd">1</span> → 체이스 A1)</li>
+    </ol>
+    <p>여러 개를 동시에 돌리려면 <span class="kbd">TYPE</span>으로 <strong>Latch</strong>를 선택한 뒤 번호를 여러 개 누릅니다.
+      기본은 <strong>체이스 6개까지 동시 실행</strong>이고, 넘으면 LCD에 <code>Chase over load!</code>가 뜹니다.</p>
+    <div class="note">
+      실행 중 LCD에 나오는 파라미터는 <strong>마지막에 부른 체이스</strong>의 것입니다. 다른 체이스를 조정하려면
+      <span class="kbd">CHASE (A)/(B)</span> → 해당 숫자키로 그 체이스를 LCD에 띄운 뒤 조정하세요(다른 체이스 상태는 그대로).
+    </div>
+
+    <h3>속도 조절</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>용어</th><th>뜻</th><th>범위</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Speed%</strong></td><td>체이스 진행 속도. 0%가 가장 느리고 100%가 가장 빠름</td><td>180초 ~ 0.03초 / 스텝</td></tr>
+          <tr><td><strong>Cross%</strong></td><td>스텝과 스텝 사이를 <strong>겹쳐 넘어가는</strong> 비율. 0%가 가장 느린 전환</td><td>0~100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="kbd">TIME</span>을 누른 채 <strong>X 휠 = Speed%</strong>, <strong>Y 휠 = Cross%</strong>로 맞춥니다.</p>
+    <div class="lcd">CHASE:      (A01)
+ sp [ 80% ]   c [ 100% ]</div>
+    <p style="font-size:14.5px;color:var(--muted)">예: Cross 60%라면 스텝의 40% 시간 동안 앞 스텝에서 다음 스텝으로 넘어가고, 남은 60% 시간은 다음 스텝 상태로 머뭅니다.
+      <strong>Cross는 Auto 모드에서만</strong> 동작합니다.</p>
+
+    <h3>트리거 모드 (MODE 키)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>모드</th><th>동작</th><th>쓰는 때</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Auto</strong></td><td>Speed%·Cross% 값으로 자동 진행</td><td>찬양 중 배경색 순환 같은 반복 효과</td></tr>
+          <tr><td><strong>Swing</strong></td><td><span class="kbd">SWING</span> 키를 치는 박자에 맞춰 진행(손을 떼도 그 박자 유지)</td><td>사회자·찬양팀이 박자를 맞출 때</td></tr>
+          <tr><td><strong>Music</strong></td><td>음악의 저음 신호로 진행</td><td>찬양곡 비트에 조명을 맞출 때(오디오 입력 필요)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>페이드(FADE) 방식</h3>
+    <p>체이스 실행 중 <span class="kbd">PROGRAM</span>을 <strong>3초간 누르고 있으면</strong> 페이드 방식이 바뀝니다.</p>
+    <ul>
+      <li><strong>Only X/Y</strong>(기본) — X/Y 채널만 부드럽게 변하고, 밝기·색 등은 스텝이 바뀔 때 즉시 바뀜</li>
+      <li><strong>All CH</strong> — 모든 채널이 부드럽게 변함</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s8">
+    <h2><span class="num">8</span>셰이프(Shape) — 자동 움직임</h2>
+    <p class="lead">조명이 원을 그리고, 8자를 그리고, 좌우로 흔들리는 효과를 콘솔이 계산해 줍니다. 스텝을 수십 개 만들지 않아도 됩니다.</p>
+
+    <h3>생성기 50개</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>종류</th><th>개수</th><th>LCD 표기</th></tr></thead>
+        <tbody>
+          <tr><td>원</td><td>12</td><td><code>circle</code></td></tr>
+          <tr><td>페이더 원</td><td>8</td><td><code>fader&amp;c</code></td></tr>
+          <tr><td>삼각형 배치 원</td><td>5</td><td><code>thr&amp;c</code></td></tr>
+          <tr><td>8자</td><td>5</td><td><code>eight</code></td></tr>
+          <tr><td>가로선(X라인)</td><td>5</td><td><code>Xline</code></td></tr>
+          <tr><td>세로선(Y라인)</td><td>5</td><td><code>Yline</code></td></tr>
+          <tr><td>사각형</td><td>5</td><td><code>square</code></td></tr>
+          <tr><td>삼각형</td><td>5</td><td><code>tri</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>수동으로 셰이프 부르기</h3>
+    <ol class="steps">
+      <li>매뉴얼 모드에서 기구를 선택한다.</li>
+      <li>X/Y 휠로 <strong>원점(움직임의 중심)</strong>을 잡는다. — 원을 그릴 때 원의 중심이 될 위치</li>
+      <li><span class="kbd">PLAY</span>를 눌러 셰이프 편집 상태로(램프 깜박). X/Y 휠로 원하는 생성기를 고른다. <code>0.Null</code>은 “셰이프 없음”이라 해제할 때 씁니다.</li>
+      <li><span class="kbd">Speed / Size</span>를 눌러 <strong>속도%(sp)</strong>·<strong>크기%(si)</strong>를 조정한다(X 휠 = 속도, Y 휠 = 크기).</li>
+      <li><span class="kbd">Offset / Dir</span>를 눌러 <strong>위상차%(of)</strong>·<strong>방향(dir)</strong>을 조정한다(X 휠 = 위상차, Y 휠 = 방향).</li>
+      <li>다른 기구에도 1~5를 반복.</li>
+      <li><span class="kbd">PLAY</span>(또는 다른 키)를 눌러 편집에서 나오면 셰이프가 확정되어 계속 돈다.</li>
+    </ol>
+    <div class="note">
+      <b>Offset%가 하는 일</b> — 여러 기구가 한 원을 나눠 그리게 하는 값입니다. 원 4대를 25% 위상차로 두면 기구가 원 둘레에
+      일정 간격으로 벌어져 함께 돌고, 50%면 서로 반대편, 0%면 모두 같은 자리에서 같이 움직입니다.
+    </div>
+
+    <h3>멈추기 · 다시 돌리기</h3>
+    <ul>
+      <li><span class="kbd">STOP</span> — 모든 셰이프 정지, 조명이 X/Y 원점으로 돌아감</li>
+      <li><span class="kbd">PLAY</span> — 다시 실행(PLAY 램프 켜짐)</li>
+      <li>특정 기구만 해제 — 그 기구를 고른 뒤 셰이프 <code>0.Null</code> 호출</li>
+      <li><span class="kbd">VIEW</span> — 지금 몇 번 생성기가 쓰이는지 LCD로 확인(VIEW 램프가 켜져 있으면 도는 셰이프가 있다는 뜻)</li>
+    </ul>
+    <div class="note warn">
+      셰이프의 속도·크기를 바꾸면 <strong>그 생성기를 쓰는 모든 기구</strong>에 함께 적용됩니다(선택 여부와 무관).
+      기구마다 다른 움직임을 원하면 <strong>기구별로 셰이프를 따로 불러</strong> 조정하세요.
+    </div>
+
+    <h3>씬 · 체이스에 셰이프 넣기</h3>
+    <ul>
+      <li><strong>씬</strong> — 셰이프를 부른 상태로 씬을 저장하면, 그 씬을 부를 때마다 셰이프도 함께 시작됩니다.</li>
+      <li><strong>체이스</strong> — 체이스 편집 중 각 스텝에서 셰이프를 부르면, 그 스텝에서 셰이프가 자동으로 돕니다. (원을 그리며 이동하는 효과 등)</li>
+    </ul>
+
+    <h3>예시 — 조명 1대로 원 그리기</h3>
+    <p style="font-size:14.5px">① 기구 1 선택 → ② 원점(원의 중심) 잡기 → ③ <span class="kbd">PLAY</span> → ④ 셰이프 <code>circle1</code> 선택 →
+      ⑤ <span class="kbd">Speed/Size</span>에서 sp 40%, si 25% → ⑥ <span class="kbd">Offset/Dir</span>에서 of 0%, 방향 선택 →
+      ⑦ <span class="kbd">PLAY</span>로 나오기.</p>
+    <p style="font-size:14.5px">4대로 원 그리기는 위 순서에서 기구 4대를 함께 선택하고 <code>circle2</code>, <strong>Offset 25%</strong>로 주면 됩니다.
+      9대로 위아래 물결을 만들려면 <code>Yline-1</code>, sp 40%, si 60%, Offset 25%.</p>
+  </section>
+
+  <section class="card" id="s9">
+    <h2><span class="num">9</span>MEM-CARD 저장 · 불러오기</h2>
+    <p class="lead">콘솔에 만든 씬·체이스·설정 전부를 카드 한 장에 백업합니다. <strong>행사 전에 반드시 백업해 두세요.</strong></p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>카드 1장</td><td>파일 <strong>2개</strong> 저장 가능</td></tr>
+          <tr><td>파일 1개</td><td>콘솔의 <strong>전체 데이터</strong>를 기록</td></tr>
+          <tr><td>삽입 방향</td><td>금속 단자가 있는 면이 <strong>왼쪽</strong>, 금속 단자가 있는 쪽 끝이 먼저 들어가게</td></tr>
+          <tr><td>정상 삽입</td><td>슬롯 옆 <strong>파란 표시등</strong>이 켜짐. 안 켜지면 방향이 반대이거나 접점이 더럽거나 카드가 맞지 않는 것</td></tr>
+          <tr><td>주의</td><td>금속 단자를 만지거나 더럽히지 말 것, 카드는 얇으니 휘지 말 것</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>저장(SAVE)</h3>
+    <ol class="steps">
+      <li>실행 상태에서 카드를 꽂는다(파란 표시등 켜짐).</li>
+      <li><span class="kbd">SAVE</span>를 누른다.</li>
+      <li>저장할 파일 번호를 고른다(예: 파일 2). 저장이 끝나면 LCD에 <code>complete</code>가 뜬다.</li>
+      <li>카드를 뺀다(표시등 꺼지고 실행 상태로 복귀).</li>
+    </ol>
+    <div class="note warn">
+      저장 중에는 표시등이 깜박이고 LCD에 진행 상황이 나옵니다. <strong>저장 중에 카드를 빼지 마세요.</strong>
+      저장이 끝나면 그 파일에 있던 예전 데이터는 새 데이터로 덮어써집니다.
+    </div>
+
+    <h3>불러오기(LOAD)</h3>
+    <ol class="steps">
+      <li>실행 상태에서 카드를 꽂는다.</li>
+      <li><span class="kbd">LOAD</span>를 누른다.</li>
+      <li>불러올 파일 번호를 고른다. 끝나면 <code>complete</code>.</li>
+      <li>카드를 뺀다.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="s10">
+    <h2><span class="num">10</span>데이터 초기화 (공장 초기화)</h2>
+    <div class="note danger">
+      <strong>초기화하면 저장된 씬·체이스·기구 설정이 모두 공장 상태로 돌아갑니다. 되돌릴 수 없습니다.</strong>
+      하기 전에 MEM-CARD로 백업하세요(9장).
+    </div>
+    <ol class="steps">
+      <li><span class="kbd">PROGRAM</span>을 <strong>누른 채로</strong> 전원을 켠다.</li>
+      <li>LCD에 <code>=== PASSWORD ===</code>가 표시될 때까지 기다린다.</li>
+      <li>숫자키 <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">15</span>를 <strong>동시에</strong> 누른다.</li>
+      <li>시스템이 자동으로 재시작되면 초기화 완료.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="s11">
+    <h2><span class="num">11</span>상문 방송실 적용 메모</h2>
+    <div class="note info">
+      아래는 이 콘솔에서 <strong>이렇게 쓰면 좋겠다</strong>는 제안입니다. 상문 방송실에서 실제로 어떤 씬·체이스를 만들어 두었는지는
+      <a href="../../index.html#lighting">조명 섹션</a>의 <strong>조명 장면표</strong>(현재 <code>(추후 기입)</code>)에 적어 주세요.
+    </div>
+    <h3>처음 세팅할 때 순서</h3>
+    <ol class="steps">
+      <li>조명기구 대수·채널 수를 세고, 각 기구의 DMX 주소를 표에 적는다(4장 표 참고).</li>
+      <li>기구마다 X/Y 채널 번호를 확인해 콘솔에 넣는다(4-3). — 이걸 해야 셰이프가 동작한다.</li>
+      <li>기구별로 밝기만 올려 <strong>어느 조명이 어디인지</strong> 확인하며 <strong>씬 A1~A4</strong>를 만든다.</li>
+      <li>예배 순서별 씬을 만든다(예: A1 기본 / A2 설교 / A3 찬양 / A4 기도).</li>
+      <li>MEM-CARD에 저장해 백업하고, 카드는 콘솔 옆에 붙여 둔다.</li>
+    </ol>
+    <h3>현장에서 자주 쓰는 키 3개</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>상황</th><th>누를 것</th></tr></thead>
+        <tbody>
+          <tr><td>갑자기 조명이 이상하다 / 사고</td><td><span class="kbd">BLACKOUT</span> → 원하는 씬 다시 부르기</td></tr>
+          <tr><td>조명이 하나만 안 움직인다</td><td><span class="kbd">FIXTURE (A)</span> → 그 기구 번호 → X/Y 휠로 확인 → <span class="kbd">CLEAR</span></td></tr>
+          <tr><td>움직임이 너무 빠르거나 크다</td><td>해당 체이스 부르기 → <span class="kbd">TIME</span>으로 Speed%, 또는 <span class="kbd">PLAY</span> → <span class="kbd">Speed/Size</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="s12">
+    <h2><span class="num">12</span>안 될 때 점검표</h2>
+    <p class="lead">위에서부터 차례로. 대부분은 케이블·주소 문제입니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+        <tbody>
+          <tr><td>조명이 하나도 안 켜진다</td><td>① <span class="kbd">BLACKOUT</span>이 켜져 있는지 ② 마스터·채널 페이더가 0인지 ③ 콘솔 전원·LCD ④ 기구 전원</td></tr>
+          <tr><td>일부 기구만 안 먹는다</td><td>그 기구의 DMX 시작 주소(4장 표), 데이지체인 순서, 커넥터 체결, 라인 끝 120Ω 종단</td></tr>
+          <tr><td>조명이 떨리거나 깜박인다</td><td>종단 저항, 케이블 길이·접촉, 마이크 케이블 대용 여부(2·3번 반대)</td></tr>
+          <tr><td>X/Y 휠을 돌려도 안 움직인다</td><td>그 기구의 X/Y 채널 번호가 콘솔에 맞게 들어갔는지(4-3), 매뉴얼 모드에서 그 기구가 선택됐는지</td></tr>
+          <tr><td>셰이프가 안 돈다</td><td>X/Y 설정 여부, <span class="kbd">PLAY</span> 램프, <span class="kbd">STOP</span>이 눌린 상태인지, Offset·Size가 0인지</td></tr>
+          <tr><td>체이스가 안 돈다 / <code>Step is empty</code></td><td>그 체이스에 스텝이 하나도 없는 것 → 편집해서 스텝을 추가</td></tr>
+          <tr><td><code>Chase over load!</code></td><td>동시 실행 체이스가 6개를 넘음 → 몇 개 끄기</td></tr>
+          <tr><td>씬을 불러도 예전 상태가 남는다</td><td>다른 씬·체이스가 Latch로 켜져 있음(HTP라 높은 값이 이김) → <span class="kbd">TYPE</span>·불필요한 씬 끄기</td></tr>
+          <tr><td>음악 동기(Music)가 안 된다</td><td>뒷면 <code>AUDIO INPUT</code>에 신호가 들어오는지(라인 레벨 −10~+10dB), 잭이 빠지면 MIC 입력으로 바뀌는 점 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="s13">
+    <h2><span class="num">13</span>영문 매뉴얼 대조표</h2>
+    <p class="lead">더 자세한 설명·도면은 원문 <a href="NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">NetDO_MAX512_manual_EN.pdf</a>의 해당 쪽을 보세요.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>이 문서</th><th>영문 매뉴얼</th><th>쪽</th></tr></thead>
+        <tbody>
+          <tr><td>1. 사양</td><td>1. Summary — 1.1 Function / 1.2 Specification parameter</td><td>p.4–5</td></tr>
+          <tr><td>2. 설치·결선</td><td>2. Installation (2.1 안전, 2.2 전원, 2.3 DMX 결선, 2.4 오디오 입력)</td><td>p.6–7</td></tr>
+          <tr><td>3. 패널·키</td><td>3. Operation Guide (3.1 Panel plot, 3.2 Glossary, 3.3 Keyboard, 3.4 Fader and Wheel, 3.5 Back board port)</td><td>p.8–12</td></tr>
+          <tr><td>4. 주소·X/Y 설정</td><td>4. Settings of intelligent Fixtures (4.3.1 고정 배정표, 4.3.2 동적 배정, 4.3.3 X/Y 설정 절차)</td><td>p.13–14</td></tr>
+          <tr><td>5. 매뉴얼 모드</td><td>5. Manual mode (5.1 CHANNEL Faders &amp; Wheel, 5.2 Manual run, 5.3 Cancel)</td><td>p.15–16</td></tr>
+          <tr><td>6. 씬</td><td>6. Edit of Scenes (6.1 TIP, 6.2 저장 절차, 6.3 복사)</td><td>p.17</td></tr>
+          <tr><td>7. 체이스</td><td>7. Edit of Chase program</td><td>p.18–19</td></tr>
+          <tr><td>7. 실행·속도·트리거</td><td>8. Running (8.1 씬 실행, 8.2.1 FADE, 8.2.2 실행, 8.2.3 스텝 확인, 8.2.4 트리거, 8.2.5 Speed/Cross)</td><td>p.20–22</td></tr>
+          <tr><td>8. 셰이프</td><td>9. Shape track (9.1~9.6)</td><td>p.23–27</td></tr>
+          <tr><td>9. MEM-CARD</td><td>10. Load and save MEM-CARD</td><td>p.28</td></tr>
+          <tr><td>10. 초기화</td><td>11. Initialization of data</td><td>p.29</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>제조사·유통</h3>
+    <ul>
+      <li>제조사: Net.DO LIGHTING CONTROL EQUIPMENT CO., LTD — <a href="http://www.netdo.com.cn" target="_blank" rel="noopener">netdo.com.cn</a> (다운로드센터에 중국어판 <code>MAX512_Manual_v39_gb.pdf</code>, 영문판 <code>MAX512_Manual_v39_en.pdf</code>)</li>
+      <li>국내 유통: 중앙특수조명(02-2272-1431) · 신일특수조명(02-2274-7166) · GS거성라이트 등 — 국내 유통사도 <strong>한국어 매뉴얼은 제공하지 않습니다</strong>(2026-12-18 확인).</li>
+    </ul>
+
+    <h3>변경 기록</h3>
+    <ul>
+      <li>2026-12-18 — 상문 방송실 기기명이 <code>max51w</code>가 아니라 <strong>MAX512</strong>임을 확인(사용자 확인)하여, 이 한글 매뉴얼을 작성하고 영문 원문을 정식 이름(<code>NetDO_MAX512_manual_EN.pdf</code>)으로 정리.</li>
+    </ul>
+  </section>
+
+  <footer class="ft">
+    상문 방송실 매뉴얼 · 조명 / MAX512 한글 정리본 — 원문: Net.DO MAX512 User Manual Ver 3.9 (영문)
+  </footer>
+
+</div>
+</main>
+</body>
+</html>

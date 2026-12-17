@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상문 방송실 매뉴얼</title>
+<meta name="description" content="상문 방송실 장비 구성과 신호 흐름 — 조명·음향·영상·장애 대응">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#1a1f26; --muted:#5c6673; --line:#e2e7ed;
+  --brand:#0f3f5c; --brand-2:#12617f;
+  --light:#b45309; --light-bg:#fff8ec;
+  --audio:#1d4ed8; --audio-bg:#eef2ff;
+  --video:#6d28d9; --video-bg:#f5f1ff;
+  --trouble:#b91c1c; --trouble-bg:#fef2f2;
+  --ok:#15803d;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px -10px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere;
+}
+a{color:var(--brand-2); text-decoration:none}
+a:hover{text-decoration:underline}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Droid Sans Mono",monospace;font-size:.92em}
+code{background:#eef1f5;border:1px solid #e2e7ed;border-radius:5px;padding:.05em .35em}
+pre{background:#111820;color:#e7edf3;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.7;margin:0}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:1em}
+
+/* ── header ── */
+header.top{background:linear-gradient(160deg,#0f3f5c 0%,#0b2b40 100%);color:#eaf2f7;padding:26px 20px 22px}
+.wrap{max-width:1080px;margin:0 auto}
+header.top h1{margin:0 0 6px;font-size:clamp(22px,4.4vw,30px);letter-spacing:-.02em;line-height:1.3}
+header.top p{margin:0;color:#a9c3d3;font-size:14.5px}
+header.top .tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);font-size:12.5px;letter-spacing:.02em;color:#d7e6ef}
+
+/* ── tabs ── */
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 8px -6px rgba(16,24,40,.3)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#fff;color:#33404e;
+  font:inherit;font-size:14.5px;font-weight:600;padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.tab:hover{background:#f2f5f8}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+main{padding:22px 16px 60px}
+main .wrap{display:flex;flex-direction:column;gap:22px}
+
+/* ── sections ── */
+section{scroll-margin-top:64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 22px}
+.card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card h2 .badge{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 9px;border-radius:999px;border:1px solid currentColor;opacity:.9}
+.card .lead{margin:2px 0 16px;color:var(--muted);font-size:14.5px}
+h3{font-size:16.5px;margin:26px 0 8px;padding-top:2px;letter-spacing:-.01em}
+h3:first-of-type{margin-top:8px}
+h4{font-size:14.5px;margin:18px 0 6px;color:#33404e}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:3px 0}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+.s-light .badge{color:var(--light)}
+.s-audio .badge{color:var(--audio)}
+.s-video .badge{color:var(--video)}
+.s-trouble .badge{color:var(--trouble)}
+
+/* ── emergency hero ── */
+.hero{
+  background:linear-gradient(180deg,#fff5f5 0%,#fef2f2 100%);
+  border:2px solid #f0b4b4;border-left:8px solid var(--trouble);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 18px;
+}
+.hero .kicker{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--trouble);text-transform:uppercase;margin-bottom:10px}
+.hero .kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--trouble);box-shadow:0 0 0 4px rgba(185,28,28,.15)}
+.hero .q{font-size:15px;font-weight:700;color:#7f1d1d;margin:0 0 8px}
+.hero .fix{
+  margin:0; font-size:clamp(18px,3.6vw,23px); font-weight:800; line-height:1.45; letter-spacing:-.02em; color:#111820;
+  background:#fff; border:1px dashed #e7a3a3; border-radius:11px; padding:14px 16px;
+}
+.hero .fix mark{background:linear-gradient(transparent 58%,#ffd9a8 58%);padding:0 2px;color:inherit}
+.hero .meta{margin:11px 0 0;font-size:13.5px;color:#8a4b4b}
+.hero .more{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:14px}
+.hero .more a{font-weight:600;color:var(--trouble)}
+
+/* ── flow chain ── */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:10px 0}
+.flow .node{background:#fff;border:1px solid #cfd8e3;border-radius:9px;padding:6px 12px;font-size:14px;font-weight:650;box-shadow:0 1px 1px rgba(16,24,40,.05)}
+.flow .node small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;line-height:1.35}
+.flow .arw{color:#8a99a8;font-size:15px;font-weight:700}
+.flow .node.hi{border-color:#b9c7f5;background:#f2f5ff}
+.flow .node.hi-a{border-color:#c9b7f3;background:#f8f5ff}
+
+/* ── bus grid ── */
+.bus{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.bus div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfcfe}
+.bus b{display:block;font-size:13px;color:var(--audio);letter-spacing:.01em}
+.bus span{display:block;font-size:15px;font-weight:700;margin-top:1px}
+.bus em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* ── tables ── */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:10px 0;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:440px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f4f7fa;font-weight:700;color:#33404e;font-size:13.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fbfcfe}
+td.c,th.c{text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.site{background:#fff2e0;color:#9a5b00;border:1px solid #f3d5a8}
+.pill.path{background:#eef2ff;color:#2743b5;border:1px solid #cdd8fb}
+.pill.need{background:#fef2f2;color:#a01b1b;border:1px solid #f3c2c2}
+.pill.todo{background:#f4f6f8;color:#5c6673;border:1px solid var(--line)}
+.pill.ok{background:#eefaf1;color:#166534;border:1px solid #c4e8cf}
+
+/* ── callouts ── */
+.note{border-left:4px solid #c4cfda;background:#f8fafc;border-radius:0 10px 10px 0;padding:11px 14px;margin:12px 0;font-size:14.5px;color:#3b4756}
+.note.warn{border-left-color:#e0a800;background:#fffbeb;color:#6b4d00}
+.note.danger{border-left-color:var(--trouble);background:var(--trouble-bg);color:#7f1d1d}
+.note.info{border-left-color:var(--brand-2);background:#eff8fc;color:#14455c}
+.note b{color:inherit}
+
+/* ── pdf buttons ── */
+.pdfs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pdfbtn{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid #cfd8e3;background:#fff;border-radius:11px;
+  padding:10px 14px;font-size:14.5px;font-weight:700;color:#1a2b3a;box-shadow:var(--shadow);
+}
+.pdfbtn:hover{border-color:var(--brand-2);background:#f6fbfe;text-decoration:none}
+.pdfbtn .ico{font-size:16px;line-height:1}
+.pdfbtn small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.3}
+.pdfbtn.ghost{box-shadow:none;background:#f8fafc;font-size:14px;padding:8px 12px}
+.dlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.dlrow a{font-weight:650}
+
+/* ── misc ── */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14.5px;margin:10px 0}
+.kv dt{font-weight:700;color:#33404e}
+.kv dd{margin:0;color:#3b4756}
+.chk{list-style:none;padding-left:0}
+.chk li{position:relative;padding-left:24px}
+.chk li::before{content:"";position:absolute;left:4px;top:.55em;width:11px;height:11px;border:1.6px solid #b3bfcb;border-radius:3px}
+footer.ft{color:var(--muted);font-size:13.5px;text-align:center;padding:6px 16px 0}
+footer.ft a{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none !important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  nav.tabs, .hero .more{display:none}
+  body{background:#fff}
+  .card,.hero{box-shadow:none;break-inside:avoid}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="tag">상문교회 · 방송실</span>
+    <h1>상문 방송실 매뉴얼</h1>
+    <p>조명 · 음향 · 영상 장비의 구성과 신호 흐름, 그리고 안 될 때 먼저 볼 곳</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="카테고리 바로가기">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-cat="all" aria-selected="true">전체</button>
+    <button class="tab" role="tab" data-cat="lighting" aria-selected="false"><span class="dot" style="background:var(--light)"></span>조명</button>
+    <button class="tab" role="tab" data-cat="audio" aria-selected="false"><span class="dot" style="background:var(--audio)"></span>음향</button>
+    <button class="tab" role="tab" data-cat="video" aria-selected="false"><span class="dot" style="background:var(--video)"></span>영상</button>
+    <button class="tab" role="tab" data-cat="trouble" aria-selected="false"><span class="dot" style="background:var(--trouble)"></span>장애 대응</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- ══════════ 긴급 카드 ══════════ -->
+  <div class="hero" id="quick">
+    <div class="kicker">장애 대응 · 먼저 확인</div>
+    <p class="q">사회자 카메라(3번) 화면이 안 나올 때</p>
+    <p class="fix">모니터 뒤 <mark>SDI–HDMI 변환기</mark>의 <mark>전원을 뽑았다가 다시 꽂습니다.</mark></p>
+    <p class="meta">현장에서 실제로 이렇게 해결한 기록입니다. 순서를 외우지 말고 이 한 줄만 기억하세요.</p>
+    <div class="more">
+      <a href="#trouble" data-jump="trouble">→ 장애 대응 전체 보기</a>
+      <a href="#video" data-jump="video">→ 사회자 카메라 상세</a>
+    </div>
+  </div>
+
+  <!-- ══════════ 조명 ══════════ -->
+  <section class="card s-light" id="lighting" data-cat="lighting">
+    <h2>조명 <span class="badge">LIGHTING</span></h2>
+    <p class="lead">방송실 조명은 <strong>Net.DO <code>MAX512</code> 무빙라이트 컨트롤러</strong>(DMX512 조명 콘솔) 한 대로 운용합니다.</p>
+
+    <h3>기기명 확인 <span class="pill ok">2026-12-18 확정</span></h3>
+    <p>처음 전달받은 기록은 기기 이름이 <code>max51w</code>였습니다. <strong>2026-12-18 사용자 확인으로 실제 기기명이 <code>MAX512</code>임을 확정</strong>했습니다. 전달 과정에서 숫자가 잘못 옮겨 적힌 것으로 보입니다.</p>
+    <pre><code>원문 기록: max51w
+확정 기기명: MAX512  (Net.DO Moving Light Controller, Ver 3.9)</code></pre>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>모델</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>조명 컨트롤러</td><td>Net.DO <code>MAX512</code> (국내 표기 <code>MAX-512</code>)</td><td><span class="pill ok">✅ 기기명 확인</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>기기 요약 <span class="pill todo">매뉴얼 Ver 3.9 기준</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>DMX</td><td>DMX512/1990, <strong>512채널</strong>, 출력 2포트(광절연, 두 포트 내용 동일)</td></tr>
+          <tr><td>제어 기구</td><td>최대 <strong>30대</strong>, 기구당 최대 <strong>32채널</strong></td></tr>
+          <tr><td>씬 / 체이스</td><td>씬 <strong>30개</strong>(A1~A15·B1~B15) / 체이스 <strong>30개</strong> × 최대 100스텝, 동시 6개 실행</td></tr>
+          <tr><td>자동 움직임</td><td>셰이프(Shape) 생성기 <strong>50개</strong> — 원·8자·직선·사각형·삼각형</td></tr>
+          <tr><td>저장</td><td>MEM-CARD 슬롯 (카드당 파일 2개, 파일 하나에 전체 데이터)</td></tr>
+          <tr><td>음악 동기</td><td>1/4” 모노 오디오 입력 (−10dB~+10dB)</td></tr>
+          <tr><td>전원 / 크기</td><td>AC 90~250V, 50/60Hz, 5W / 485 × 267 × 85 mm (19인치 랙)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>매뉴얼</h3>
+    <div class="pdfs">
+      <a class="pdfbtn" href="조명/manuals/MAX512_한글매뉴얼.html">
+        <span class="ico">🇰🇷</span>
+        <span>MAX512 한글 매뉴얼
+          <small>상문 방송실용 한국어 정리본 · 사양·패널·주소 설정·씬·체이스·셰이프·MEM-CARD</small>
+        </span>
+      </a>
+      <a class="pdfbtn" href="조명/manuals/NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">
+        <span class="ico">📄</span>
+        <span>NetDO_MAX512_manual_EN.pdf
+          <small>Net.DO 공식 User Manual, Version 3.9 · 영문 29쪽 · 649 KB</small>
+        </span>
+      </a>
+    </div>
+    <div class="dlrow">
+      <a href="조명/manuals/NetDO_MAX512_manual_EN.pdf" download>⬇ 영문 원문 내려받기</a>
+      <span>· Net.DO(netdo.com.cn) 공식 배포본, 저장소에 넣은 원본 그대로</span>
+    </div>
+    <div class="note info">
+      <b>한글 매뉴얼은 제조사·국내 유통사가 배포하지 않습니다.</b> Net.DO는 중국어판·영문판만 내놓고,
+      중앙특수조명·신일특수조명·GS거성라이트 같은 국내 유통사도 한국어 매뉴얼을 제공하지 않습니다(2026-12-18 확인).
+      그래서 공식 영문 매뉴얼을 바탕으로 <strong>이 저장소에서 한국어 정리본을 작성</strong>했습니다. 공식 번역본이 아니니,
+      수치·동작이 미묘하게 다르면 영문 원문이 우선입니다. 버튼 이름은 본체 인쇄 표기 그대로(<code>PROGRAM</code>, <code>SCENE</code>, <code>STEP +</code>) 적었습니다.
+    </div>
+
+    <h3>기본 DMX 주소 배정 <span class="pill todo">공장 기본값</span></h3>
+    <p>초기 상태는 <strong>기구 30대 × 16채널</strong>이고, A1=주소 1, A2=17, A3=33 … 처럼 16칸 간격입니다.
+      기구의 주소 스위치를 이 값에 맞추면 콘솔 설정을 건드리지 않아도 됩니다(전체 30대 표는 <a href="조명/manuals/MAX512_한글매뉴얼.html#s4" target="_blank" rel="noopener">한글 매뉴얼 4장</a>).</p>
+
+    <h3>DMX512 기본 점검 <span class="pill todo">모델과 무관</span></h3>
+    <p>어느 DMX 콘솔에서나 통하는 공통 점검입니다. DMX512 규격 자체에 대한 내용입니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>전원</td><td>콘솔 전원이 들어오고 LCD에 표시가 뜨는지</td></tr>
+          <tr><td>DMX 케이블</td><td>3핀 XLR — <strong>1번 GND, 2번 DMX−, 3번 DMX+</strong>. 마이크 케이블(2·3번 반대)로 대체하지 않기</td></tr>
+          <tr><td>종단</td><td>DMX 라인 끝에 120Ω 종단 저항. 없으면 화면이 떨리거나 일부 기구가 안 먹음</td></tr>
+          <tr><td>주소</td><td>조명기구마다 DMX 시작 주소가 겹치지 않게 배정, 콘솔 채널 수(512) 안에서</td></tr>
+          <tr><td>데이지체인</td><td>콘솔 → 1번 기구 DMX IN → DMX OUT → 다음 기구 순서로 연결</td></tr>
+          <tr><td>페이더</td><td>블랙아웃·마스터 페이더가 0이 아닌지 (조명이 안 켜질 때 첫 번째 확인)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>조명 장면표 <span class="pill todo">템플릿 · 추후 기입</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>장면 번호</th><th>이름</th><th>쓰는 때</th><th>밝기·색</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>(추후 기입)</td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td>(추후 기입)</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td>(추후 기입)</td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td>(추후 기입)</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>조명기구 목록 <span class="pill todo">템플릿 · 추후 기입</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>번호</th><th>위치</th><th>기구 이름</th><th>DMX 시작 주소</th><th>채널 수</th><th>X/Y 채널</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>4</td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>아직 기록되지 않은 것</h3>
+    <ul class="chk">
+      <li>조명기구 종류와 대수, 위치 (콘솔 기준 어느 번호가 어느 기구인지)</li>
+      <li>DMX 주소 배정표 (기구 주소 스위치에 실제로 넣은 값)</li>
+      <li>기구별 X/Y(팬·틸트) 채널 번호 — 셰이프를 쓰려면 콘솔에 넣어야 함</li>
+      <li>예배용 장면 번호와 이름</li>
+      <li>콘솔 조작 절차(누가 봐도 켜고 장면을 부를 수 있는 순서)</li>
+      <li>MEM-CARD 백업 여부와 카드 보관 위치</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px">원본 문서: <a href="https://github.com/patrickdfg/sangmun/blob/main/조명/README.md" target="_blank" rel="noopener">조명/README.md</a>
+      · <a href="https://github.com/patrickdfg/sangmun/blob/main/조명/manuals/README.md" target="_blank" rel="noopener">조명/manuals/README.md</a> (출처·체크섬)</p>
+  </section>
+
+  <!-- ══════════ 음향 ══════════ -->
+  <section class="card s-audio" id="audio" data-cat="audio">
+    <h2>음향 <span class="badge">AUDIO</span></h2>
+    <p class="lead">방송실 음향 라인과 영상 송출 라인을 정리한 문서입니다. 장비 매뉴얼은 <code>manuals/</code> 폴더에 <strong>한글·영문 함께</strong> 있습니다.</p>
+
+    <h3>원문 기록 <span class="pill todo">전달받은 그대로</span></h3>
+    <pre><code>방송컴 - x32 - 1.엠프(버스 1,2메인 3,4 모니터 5,6. 방송 7,8 jbl파워스피커)
+2. 루먼텍 ez pro4 스위처 - hdmi분배기 - 외장형 캡처보드 - 송출컴</code></pre>
+    <ul>
+      <li>1번 라인 = <strong>음향 신호</strong> (방송컴 → X32 → 1번 앰프)</li>
+      <li>2번 라인 = <strong>영상 신호</strong> (스위처 → 분배기 → 캡처보드 → 송출컴). 원문에서 음향 항목으로 묶여 있어 이 문서에 두었습니다. 카메라 입력은 <a href="#video" data-jump="video">영상</a>을 보세요.</li>
+    </ul>
+
+    <h3>① 음향 라인 — 방송컴 → X32 → 1번 앰프</h3>
+    <div class="flow" aria-label="음향 신호 흐름">
+      <span class="node">방송컴<small>음향 소스 쪽 시작점</small></span>
+      <span class="arw">▶</span>
+      <span class="node hi">Behringer X32<small>디지털 믹서</small></span>
+      <span class="arw">▶</span>
+      <span class="node">1번 앰프<small>스피커로 보냄</small></span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>순서</th><th>장비</th><th>기기</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>방송컴</td><td>방송용 PC</td><td>음향 소스 쪽 시작점</td></tr>
+          <tr><td class="c">2</td><td>믹서</td><td><strong>Behringer X32</strong> 디지털 믹서</td><td>32입력 · 16버스 · 메인 LR</td></tr>
+          <tr><td class="c">3</td><td>앰프</td><td><strong>1번 앰프</strong></td><td>X32 버스 출력을 받아 스피커로 보냄</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>X32 버스 배정 <span class="pill todo">원문 기록</span></h4>
+    <div class="bus">
+      <div><b>버스 1 · 2</b><span>메인</span><em>예배당 메인 스피커</em></div>
+      <div><b>버스 3 · 4</b><span>모니터</span><em>무대 모니터</em></div>
+      <div><b>버스 5 · 6</b><span>방송</span><em>방송 송출용 소리</em></div>
+      <div><b>버스 7 · 8</b><span>JBL 파워스피커</span><em>JBL 파워드 스피커</em></div>
+    </div>
+    <div class="note">
+      버스 1~8의 배정은 전달받은 원문 그대로입니다. X32는 버스가 16개까지 있으므로 <strong>9~16번의 사용 여부는 아직 기록되지 않았습니다.</strong>
+      페이더 값·게인·이펙트·DCA 등 세부 설정도 미기록입니다. 1번 앰프 뒤의 스피커 결선까지는 아직 기록되지 않았습니다.
+    </div>
+
+    <h4>X32 기본 사양 <span class="pill todo">공식 제품 페이지 기준</span></h4>
+    <p style="font-size:14.5px">32개 MIDAS 프리앰프, 25개 모터 페이더, 16개 믹스 버스 + 6개 매트릭스 + 메인 LR/센터,
+      8개 DCA·6개 뮤트 그룹, 씬 100개 저장, AES50 2포트, X-USB 32×32.</p>
+
+    <h4>X32 매뉴얼</h4>
+    <div class="pdfs">
+      <a class="pdfbtn" href="음향/manuals/X32_한글매뉴얼.pdf" target="_blank" rel="noopener">
+        <span class="ico">🇰🇷</span>
+        <span>X32_한글매뉴얼.pdf
+          <small>X32 사용자 한글 매뉴얼 · 한국 공식 수입사 (주)아빅스 · 18쪽 · 2 MB</small>
+        </span>
+      </a>
+      <a class="pdfbtn" href="음향/manuals/X32_user_manual_EN.pdf" target="_blank" rel="noopener">
+        <span class="ico">📄</span>
+        <span>X32_user_manual_EN.pdf
+          <small>Behringer X32 User Manual (영문 원문) · 75쪽 · 11 MB · behringer.com 공식</small>
+        </span>
+      </a>
+    </div>
+    <div class="dlrow">
+      <a href="음향/manuals/X32_한글매뉴얼.pdf" download>⬇ 한글 내려받기</a>
+      <a href="음향/manuals/X32_user_manual_EN.pdf" download>⬇ 영문 내려받기</a>
+      <span>· 한글 매뉴얼은 패널 명칭(Callouts) 중심 18쪽, 영문 원문은 75쪽이라 씬·라우팅은 영문 쪽을 함께 보세요</span>
+    </div>
+
+    <details style="margin:12px 0 0">
+      <summary style="cursor:pointer;font-weight:700;font-size:14.5px">X32 매뉴얼에서 바로 찾아볼 곳</summary>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>알고 싶은 것</th><th>매뉴얼 위치</th></tr></thead>
+          <tbody>
+            <tr><td>전체 구성·조작 개요</td><td>1. Operational Overview (p.5)</td></tr>
+            <tr><td>각 부분 명칭과 기능</td><td>2. Callouts — Channel Strip(p.13), Group/Bus Banks(p.16), Scenes·Assign·Mute Groups(p.17)</td></tr>
+            <tr><td>연결도(후면 결선)</td><td>3. Hook-Up Diagrams (p.19)</td></tr>
+            <tr><td>전원 켤 때/끌 때, 펌웨어</td><td>5.1 Starting up, shutting down (p.28)</td></tr>
+            <tr><td>모니터·PA 연결 기본 설정</td><td>5.2 Default setup (p.29)</td></tr>
+            <tr><td><strong>믹스 버스·서브그룹·DCA</strong></td><td>5.9 Mix Buses, Sub Groups and DCA Groups (p.32)</td></tr>
+            <tr><td><strong>씬 저장·불러오기</strong></td><td>5.18 Saving and recalling scenes (p.36), 7.13 Scenes Screen (p.65)</td></tr>
+            <tr><td><strong>버스 라우팅 화면</strong></td><td>7.4 Routing Screen (p.51)</td></tr>
+            <tr><td>무대 모니터(모니터 믹스)</td><td>5.6 How do I set up live stage monitoring? (p.30)</td></tr>
+            <tr><td>내부 이펙트</td><td>5.4 / 7.7 Effects Screen (p.59)</td></tr>
+            <tr><td>사양</td><td>8. Specifications (p.68)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <hr>
+
+    <h3>② 영상 스위칭 — 스위처 → 분배기 → 캡처보드 → 송출컴</h3>
+    <div class="flow" aria-label="영상 송출 신호 흐름">
+      <span class="node hi-a">루먼텍 ez-Pro VS4<small>4입력 1출력 · 스케일러 내장</small></span>
+      <span class="arw">▶</span>
+      <span class="node">HDMI 분배기<small>출력을 여러 곳으로</small></span>
+      <span class="arw">▶</span>
+      <span class="node">외장형 캡처보드<small>HDMI → USB</small></span>
+      <span class="arw">▶</span>
+      <span class="node">송출컴<small>송출용 PC</small></span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>순서</th><th>장비</th><th>기기</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td class="c">1</td><td>스위처</td><td><strong>Lumantek ez-Pro VS4</strong></td><td>4입력 1출력, 스케일러 내장</td></tr>
+          <tr><td class="c">2</td><td>분배기</td><td>HDMI 분배기</td><td>스위처 출력을 여러 곳으로 나눔</td></tr>
+          <tr><td class="c">3</td><td>캡처보드</td><td>외장형 캡처보드</td><td>HDMI를 USB(컴퓨터) 신호로 변환</td></tr>
+          <tr><td class="c">4</td><td>송출컴</td><td>송출용 PC</td><td>캡처된 화면을 송출</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>스위처에서 나가는 지점: <strong>PGM 출력</strong> — <code>Out-HDMI</code>(PROGRAM) 또는 <code>Out-SDI</code>. 지금 구성은 HDMI로 분배기에 들어가는 것으로 기록되어 있습니다.</li>
+      <li><code>Multiview</code> HDMI 출력은 PGM·PVW·입력 4개를 한 화면에 보여 주는 모니터용입니다(분배기와 별개).</li>
+    </ul>
+
+    <h4>VS4 입출력 <span class="pill todo">매뉴얼 2·6장 기준</span></h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>단자</th></tr></thead>
+        <tbody>
+          <tr><td>입력</td><td><code>In1-SDI</code>, <code>In2-SDI</code> <strong>또는</strong> <code>In2-HDMI</code>(둘 중 하나 선택), <code>In3-HDMI</code>, <code>In4-HDMI</code></td></tr>
+          <tr><td>출력</td><td><code>Out-SDI</code>(PGM), <code>Out-HDMI</code>(PROGRAM), <code>Multiview</code> HDMI</td></tr>
+          <tr><td>오디오</td><td><code>Audio in</code>(6.35mm ×2), <code>Audio out</code>(3.5mm)</td></tr>
+          <tr><td>제어</td><td><code>USB 2.0</code>(GUI 프로그램·펌웨어·로고 업데이트)</td></tr>
+          <tr><td>전원</td><td>DC 7~14V 외부 어댑터, 소비전력 20W 이하</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>VS4 버튼과 조작 <span class="pill todo">매뉴얼 3장 기준</span></h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>버튼</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td><code>PGM 1~4</code></td><td>송출 화면으로 내보낼 입력 선택</td></tr>
+          <tr><td><code>PVW 1~4</code></td><td>미리 보기 화면 입력 선택</td></tr>
+          <tr><td><code>TAKE</code></td><td>전환 실행 (메뉴 모드에서는 설정 적용)</td></tr>
+          <tr><td><code>WIPE</code> / <code>MIX</code> / <code>CUT</code></td><td>전환 효과 선택</td></tr>
+          <tr><td><code>FTB</code></td><td>화면을 검게 (Fade to Black)</td></tr>
+          <tr><td><code>T-BAR</code></td><td>전환을 손으로 직접</td></tr>
+          <tr><td><code>SDI</code> / <code>HDMI</code></td><td>입력 2번의 단자를 SDI↔HDMI로 바꿈 (메뉴 모드에서는 값 최대/최소)</td></tr>
+          <tr><td><code>up</code> / <code>down</code></td><td>전환 시간 변경 (메뉴 모드에서는 설정값 변경)</td></tr>
+          <tr><td><code>PIP</code> / <code>LOGO 1</code> / <code>LOGO 2</code> / <code>LUMA&amp;CHROMA</code></td><td>화면 합성·로고·키 기능</td></tr>
+          <tr><td><code>AUDIO</code> / <code>SYSTEM</code> / <code>Menu</code></td><td>메뉴 들어가기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>LCD에 전환 효과 번호(0~17), 전환 시간(0.5~3.0초), 시스템 해상도, 입력별 해상도가 표시됩니다.</li>
+      <li>시스템 해상도: 1080p60/59/50/30/29/25/24/23, 1080i60/59/50, 720p60/59/50.</li>
+      <li>켤 때 시스템 해상도가 입력과 다르면 입력이 스케일러를 거쳐 맞춰집니다. 화면이 안 뜨면 <strong>입력 해상도와 시스템 해상도 차이</strong>를 먼저 확인하세요.</li>
+    </ul>
+
+    <h4>VS4 매뉴얼</h4>
+    <div class="pdfs">
+      <a class="pdfbtn" href="음향/manuals/Lumantek_ez-Pro_VS4_한글매뉴얼.pdf" target="_blank" rel="noopener">
+        <span class="ico">🇰🇷</span>
+        <span>Lumantek_ez-Pro_VS4_한글매뉴얼.pdf
+          <small>ez-Pro VS4 제품 매뉴얼(한글) · 루먼텍 공식 · Rev 2.2.0 / 2020년 10월 · 26쪽 · 2.7 MB</small>
+        </span>
+      </a>
+      <a class="pdfbtn" href="음향/manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf" target="_blank" rel="noopener">
+        <span class="ico">📄</span>
+        <span>Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf
+          <small>Operation Manual (영문 원문) · Rev 2.2.0 / 2019년 3월 · 24쪽 · 3.5 MB · LUMANTEK 공식</small>
+        </span>
+      </a>
+    </div>
+    <div class="dlrow">
+      <a href="음향/manuals/Lumantek_ez-Pro_VS4_한글매뉴얼.pdf" download>⬇ 한글 내려받기</a>
+      <a href="음향/manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf" download>⬇ 영문 내려받기</a>
+      <span>· 서비스 연락처: LUMANTEK CUSTOMER SERVICES — gs@lumantek.com, 02-6947-7422</span>
+    </div>
+    <details style="margin:12px 0 0">
+      <summary style="cursor:pointer;font-weight:700;font-size:14.5px">VS4 매뉴얼에서 바로 찾아볼 곳</summary>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>알고 싶은 것</th><th>매뉴얼에서 찾을 영문 제목</th></tr></thead>
+          <tbody>
+            <tr><td>제품 구성·액세서리, 전·후면 단자 이름</td><td><code>2. Product Configuration</code> (앞·뒷면 사진)</td></tr>
+            <tr><td>멀티뷰 화면 구성, 레벨미터 읽는 법</td><td><code>3. Interface</code> — <code>HDMI Multiview Layout</code>, <code>Monitoring</code></td></tr>
+            <tr><td>LCD 표시 항목(전환 효과 0~17, 시간, 해상도)</td><td><code>3. Interface</code> — <code>Screen transition effects</code> / <code>System Resolutions</code></td></tr>
+            <tr><td>버튼 기능</td><td><code>3. Interface Function Keys</code></td></tr>
+            <tr><td>전환 방법(TAKE·WIPE·MIX·CUT·T-Bar)</td><td><code>TRANSITION keys</code>, <code>T-BAR</code></td></tr>
+            <tr><td>PIP·로고·키(크로마/루마)</td><td><code>PICTURE IN PICTURE (PIP)</code>, <code>Chroma Screen</code>, <code>Luma Screen</code>, <code>CHROMA Key Mode</code>, <code>LUMA Key Mode</code></td></tr>
+            <tr><td>화면 구성도</td><td><code>Screen</code></td></tr>
+            <tr><td>사양(입출력·해상도·전원)</td><td><code>6. System Specification</code></td></tr>
+            <tr><td>서비스 연락처</td><td>맨 뒤 <code>LUMANTEK CUSTOMER SERVICES</code> — gs@lumantek.com, 02-6947-7422</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <div class="note warn">
+      이 PDF는 글자 대부분이 그림으로 들어 있어 PDF 검색(Ctrl+F)이 잘 되지 않습니다.
+      24쪽짜리라 쪽을 넘기며 위 영문 제목을 눈으로 찾는 편이 빠릅니다.
+    </div>
+
+    <h3>아직 기록되지 않은 것</h3>
+    <ul class="chk">
+      <li>방송컴 → X32로 들어가는 입력 단자 번호와 채널 이름</li>
+      <li>X32 버스 9~16 사용 여부</li>
+      <li>1번 앰프 모델명과 스피커 구성(메인·모니터 각 몇 대)</li>
+      <li>JBL 파워스피커 모델명</li>
+      <li>HDMI 분배기 모델명, 출력을 어디에 몇 개 쓰는지</li>
+      <li>외장형 캡처보드 모델명, 송출컴에서 인식되는 장치 이름</li>
+      <li>X32 씬(scene) 번호별 용도 — 예배용/행사용 등</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px">원본 문서: <a href="https://github.com/patrickdfg/sangmun/blob/main/음향/README.md" target="_blank" rel="noopener">음향/README.md</a>
+      · <a href="https://github.com/patrickdfg/sangmun/blob/main/음향/manuals/README.md" target="_blank" rel="noopener">음향/manuals/README.md</a> (출처·체크섬)</p>
+  </section>
+
+  <!-- ══════════ 영상 ══════════ -->
+  <section class="card s-video" id="video" data-cat="video">
+    <h2>영상 <span class="badge">VIDEO</span></h2>
+    <p class="lead">방송실 카메라와 송출 화면 입력을 정리한 문서입니다. 스위처와 송출 경로(VS4 → HDMI 분배기 → 캡처보드 → 송출컴)는 원문에서 음향 항목에 묶여 있어 <a href="#audio" data-jump="audio">음향</a>에 정리했습니다.</p>
+
+    <h3>카메라·화면 입력 <span class="pill todo">원문 기록</span></h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>번호</th><th>입력</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td class="c"><strong>1</strong></td><td>단상 카메라</td><td></td></tr>
+          <tr><td class="c"><strong>2</strong></td><td>회중 카메라</td><td></td></tr>
+          <tr><td class="c"><strong>3</strong></td><td>사회자 카메라</td><td>안 될 때 → <strong>모니터 뒤 SDI–HDMI 변환기 전원 뺐다 꽂기</strong></td></tr>
+          <tr><td class="c"><strong>4</strong></td><td>방송화면</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      카메라 3대와 스위처 입력 4개(In1~In4)의 <strong>번호 대응은 아직 기록되지 않았습니다.</strong>
+      지금 표의 1~4번은 카메라 이름 순서이고, 스위처 단자 번호와 같다는 뜻이 아닙니다.
+      확인되는 대로 “1번 단상 카메라 → In1-SDI” 식으로 적어 주세요.
+    </div>
+
+    <h3>⚠️ 문제 해결 — 사회자 카메라(3번)</h3>
+    <div class="note danger" style="font-size:15.5px">
+      <b>화면이 안 나오면: 모니터 뒤에 있는 SDI–HDMI 변환기의 전원을 뽑았다가 다시 꽂습니다.</b><br>
+      현장에서 실제로 이렇게 해결한 기록입니다. 순서를 외우지 말고 이 한 줄만 기억하세요.
+    </div>
+    <h4>증상별로 갈라 보면</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>증상</th><th>조치</th></tr></thead>
+        <tbody>
+          <tr><td>사회자 카메라만 안 나온다</td><td>① 모니터 뒤 SDI–HDMI 변환기 전원 뺐다 꽂기 → ② 변환기 입력(SDI)과 출력(HDMI)이 바뀌지 않았는지 → ③ 카메라 전원</td></tr>
+          <tr><td>여러 입력이 같이 안 나온다</td><td>스위처·분배기·캡처보드 순서로 전원 확인 (<a href="#audio" data-jump="audio">음향</a> ② 영상 스위칭)</td></tr>
+          <tr><td>화면은 나오는데 깜빡이거나 색이 이상하다</td><td>해당 구간 케이블 접촉(BNC/HDMI 커넥터)과 해상도 일치 여부</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>현장 점검 기준 <span class="pill need">모델명 미기록 장비</span></h3>
+    <p>아래 장비들은 <strong>모델명이 전달되지 않아 제조사 매뉴얼을 찾을 수 없습니다.</strong> 없는 모델을 지어내지 않고,
+      어떤 모델이든 공통으로 통하는 점검 기준만 적어 둡니다. 모델명을 확인하면 해당 매뉴얼을 <code>manuals/</code>에 추가하고
+      이 표를 매뉴얼 페이지로 바꿔 주세요.</p>
+
+    <h4>카메라 (단상 · 회중 · 사회자)</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>전원</td><td>카메라 어댑터 또는 PoC 전원이 들어와 있는지, 렌즈 캡이 열려 있는지</td></tr>
+          <tr><td>출력 단자</td><td>SDI(BNC)인지 HDMI인지 — 케이블과 수신 단자가 같은 규격이어야 함</td></tr>
+          <tr><td>출력 해상도</td><td>스위처 시스템 해상도(현재 1080p 계열)와 맞는지</td></tr>
+          <tr><td>화면 구도</td><td>예배 중 단상·회중·사회자 위치가 프레임 안에 들어오는지</td></tr>
+          <tr><td>초점·노출</td><td>조명이 바뀌는 장면(찬양·설교)에서 초점이 나가지 않는지</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>SDI–HDMI 변환기 (모니터 뒤)</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>방향</td><td>SDI 입력 → HDMI 출력. 반대 방향 제품과 섞이지 않게 라벨 확인</td></tr>
+          <tr><td>전원</td><td>대부분 별도 어댑터(5V USB 급전) 사용 — <strong>여기가 이 구성의 단골 고장 지점</strong></td></tr>
+          <tr><td>체결</td><td>BNC 커넥터를 끝까지 돌려 잠그고, HDMI는 끝까지 밀어 넣기</td></tr>
+          <tr><td>신호</td><td>변환기 출력을 모니터에 직결해 화면이 나오는지로 변환기 고장 여부 판별</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>HDMI 분배기</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>입력/출력 구분</td><td><code>IN</code> 1개, <code>OUT</code> 여러 개 — 반대로 꽂으면 화면이 안 나옴</td></tr>
+          <tr><td>전원</td><td>외부 전원형이면 어댑터 연결 여부</td></tr>
+          <tr><td>출력 사용처</td><td>지금은 스위처 → 분배기 → 캡처보드 순서만 기록됨. 나머지 출력을 어디에 쓰는지 미기록</td></tr>
+          <tr><td>케이블 길이</td><td>HDMI 일반 케이블은 길어질수록 신호가 약해짐(10m 이상은 별도 대책 필요)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>외장형 캡처보드</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>확인할 것</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>송출컴 인식</td><td>송출컴에서 캡처 장치가 잡히는지(장치 관리자·송출 프로그램 입력 목록)</td></tr>
+          <tr><td>입력 규격</td><td>HDMI 입력인지 SDI 입력인지, 스위처 PGM 출력 규격과 일치하는지</td></tr>
+          <tr><td>해상도·프레임</td><td>1080p60을 받을 수 있는 제품인지(구형은 1080p30까지)</td></tr>
+          <tr><td>USB 연결</td><td>USB 3.0 포트에 직결, 허브를 거치면 인식이 끊길 수 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>아직 기록되지 않은 것</h3>
+    <ul class="chk">
+      <li>카메라 3대의 모델명과 스위처 입력 단자 대응 번호</li>
+      <li>SDI–HDMI 변환기 모델명·전원 규격</li>
+      <li>HDMI 분배기 모델명, 출력 개수와 사용처</li>
+      <li>외장형 캡처보드 모델명, 송출컴에서의 장치 이름</li>
+      <li>방송화면(4번)이 무엇을 받는 화면인지(자막 컴퓨터·프레젠테이션 등)</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:14px">원본 문서: <a href="https://github.com/patrickdfg/sangmun/blob/main/영상/README.md" target="_blank" rel="noopener">영상/README.md</a></p>
+  </section>
+
+  <!-- ══════════ 장애 대응 ══════════ -->
+  <section class="card s-trouble" id="trouble" data-cat="trouble">
+    <h2>장애 대응 빠른 확인 <span class="badge">TROUBLESHOOTING</span></h2>
+    <p class="lead">증상이 생기면 위에서부터 순서대로 짚어 보세요. 첫 줄이 현장에서 실제로 해결한 방법입니다.</p>
+
+    <div class="note danger" style="font-size:15.5px">
+      <b>사회자 카메라 화면이 안 나온다 → 모니터 뒤의 SDI–HDMI 변환기 전원을 뽑았다가 다시 꽂는다.</b>
+      (현장 기록 · 가장 먼저 시도)
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>증상</th><th>먼저 확인할 것</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>사회자 카메라 화면이 안 나온다</strong></td>
+            <td><strong>모니터 뒤의 SDI–HDMI 변환기 전원을 뽑았다가 다시 꽂는다</strong></td>
+            <td><span class="pill site">현장 기록</span><br><small style="color:var(--muted)">가장 먼저 시도</small></td>
+          </tr>
+          <tr>
+            <td>송출컴으로 영상이 안 들어온다</td>
+            <td>스위처 → HDMI 분배기 → 외장형 캡처보드 → 송출컴 순서로, 각 구간 전원과 케이블을 차례로 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">기록된 신호 순서</small></td>
+          </tr>
+          <tr>
+            <td>방송으로 나가는 소리만 안 난다</td>
+            <td>X32의 <strong>버스 5 · 6(방송)</strong> 상태 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">기록된 버스 배정</small></td>
+          </tr>
+          <tr>
+            <td>스피커 소리가 안 난다</td>
+            <td>X32의 <strong>버스 1 · 2(메인)</strong> 과 1번 앰프 전원 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">기록된 버스 배정</small></td>
+          </tr>
+          <tr>
+            <td>모니터(무대) 소리가 안 난다</td>
+            <td>X32의 <strong>버스 3 · 4(모니터)</strong> 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">기록된 버스 배정</small></td>
+          </tr>
+          <tr>
+            <td>JBL 파워스피커 소리가 안 난다</td>
+            <td>X32의 <strong>버스 7 · 8</strong> 과 JBL 파워스피커 전원 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">기록된 버스 배정</small></td>
+          </tr>
+          <tr>
+            <td>조명이 반응하지 않는다</td>
+            <td><code>MAX512</code> 콘솔 전원·<strong>BLACKOUT</strong> 키·페이더와, 조명기구 쪽 전원·DMX 케이블·주소 확인</td>
+            <td><span class="pill path">신호 경로 점검</span><br><small style="color:var(--muted)">장비 구성</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      위 표의 “근거”가 <strong>현장 기록</strong>인 항목은 실제로 그렇게 해결한 사례입니다.
+      나머지는 기록된 신호 경로를 순서대로 짚어 보는 일반 점검 순서이므로, 실제로 조치해 보고
+      통한 방법이 있으면 이 표에 적어 넣어 주세요.
+    </div>
+
+    <h3>한눈에 보는 전체 신호 흐름</h3>
+    <h4>음향 라인</h4>
+    <div class="flow">
+      <span class="node">방송컴</span><span class="arw">▶</span>
+      <span class="node hi">X32<small>버스 1·2 메인 / 3·4 모니터<br>5·6 방송 / 7·8 JBL</small></span>
+      <span class="arw">▶</span>
+      <span class="node">1번 앰프</span>
+    </div>
+    <h4>영상·송출 라인</h4>
+    <div class="flow">
+      <span class="node hi-a">루먼텍 EZ Pro4 스위처</span><span class="arw">▶</span>
+      <span class="node">HDMI 분배기</span><span class="arw">▶</span>
+      <span class="node">외장형 캡처보드</span><span class="arw">▶</span>
+      <span class="node">송출컴</span>
+    </div>
+    <h4>조명</h4>
+    <p>조명 컨트롤러 <strong>Net.DO MAX512</strong> 한 대로 운용합니다. (자세히: <a href="#lighting" data-jump="lighting">조명</a>)
+      · 매뉴얼: <a href="조명/manuals/MAX512_한글매뉴얼.html">한글</a> / <a href="조명/manuals/NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">영문</a></p>
+    <div class="note info">
+      처음 전달받은 기록에는 기기 이름이 <code>max51w</code>로 적혀 있었지만, <strong>2026-12-18 사용자 확인으로 <code>MAX512</code>로 확정</strong>했습니다.
+      DMX 주소 배정·씬·체이스·셰이프 조작법은 <a href="조명/manuals/MAX512_한글매뉴얼.html">MAX512 한글 매뉴얼</a>에 정리해 두었습니다.
+    </div>
+  </section>
+
+  <!-- ══════════ 이 문서에 대해 ══════════ -->
+  <section class="card" id="about" data-cat="all-note">
+    <h2>이 문서에 대해</h2>
+    <ul>
+      <li>지금 들어 있는 내용은 방송실 담당자가 전달한 <strong>구성 그대로</strong>입니다. 장비명과 버스 번호, 순서는 원문을 바꾸지 않고 옮겼습니다.
+        단, 조명 기기명은 사용자 확인(2026-12-18)으로 <code>max51w</code> → <strong>MAX512</strong>로 정정했습니다.</li>
+      <li><strong>장비 설정값(IP 주소, 포트, DMX 채널, X32 페이더·게인 값 등)은 아직 기록되지 않았습니다.</strong> 확인되는 대로 각 카테고리 문서의 빈 표에 채워 넣습니다.</li>
+      <li>각 문서에는 <code>(추후 기입)</code> 표시가 있는 빈 칸이 있습니다. 그 자리는 값을 모르는 자리이지, 기본값이 있는 자리가 아닙니다.</li>
+      <li>매뉴얼은 제조사·공식 수입사가 배포한 원본 그대로이며, 출처·버전·체크섬을 <code>manuals/README.md</code>에 적어 두었습니다.
+        MAX512만 한글판이 없어 이 저장소에서 만든 <strong>한국어 정리본</strong>을 함께 두었습니다.</li>
+    </ul>
+
+    <h3>장비 매뉴얼</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>카테고리</th><th>장비</th><th>한글 매뉴얼</th><th>영문 원문</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>음향</td>
+            <td>Behringer <strong>X32</strong> 디지털 믹서</td>
+            <td><a href="음향/manuals/X32_한글매뉴얼.pdf" target="_blank" rel="noopener">X32_한글매뉴얼.pdf</a><br><small>(주)아빅스 · 18쪽</small></td>
+            <td><a href="음향/manuals/X32_user_manual_EN.pdf" target="_blank" rel="noopener">X32_user_manual_EN.pdf</a><br><small>75쪽 · behringer.com</small></td>
+          </tr>
+          <tr>
+            <td>음향·영상</td>
+            <td>Lumantek <strong>ez-Pro VS4</strong> 영상 스위처</td>
+            <td><a href="음향/manuals/Lumantek_ez-Pro_VS4_한글매뉴얼.pdf" target="_blank" rel="noopener">VS4 한글매뉴얼</a><br><small>루먼텍 공식 · Rev 2.2.0 · 26쪽</small></td>
+            <td><a href="음향/manuals/Lumantek_ez-Pro_VS4_Operation_Manual_EN_rev2.2.pdf" target="_blank" rel="noopener">VS4 영문 매뉴얼</a><br><small>24쪽 · lumantek.com</small></td>
+          </tr>
+          <tr>
+            <td>조명</td>
+            <td>Net.DO <strong>MAX512</strong> 무빙라이트 컨트롤러</td>
+            <td><a href="조명/manuals/MAX512_한글매뉴얼.html">MAX512 한글 매뉴얼</a><br><small>이 저장소에서 작성한 정리본</small></td>
+            <td><a href="조명/manuals/NetDO_MAX512_manual_EN.pdf" target="_blank" rel="noopener">NetDO_MAX512_manual_EN.pdf</a><br><small>Ver 3.9 · 29쪽 · netdo.com.cn</small></td>
+          </tr>
+          <tr>
+            <td>영상</td>
+            <td>카메라 3대 · SDI–HDMI 변환기 · HDMI 분배기 · 캡처보드</td>
+            <td>—</td>
+            <td><span class="pill todo">모델 미기록</span><br><small><a href="#video" data-jump="video">영상</a>의 현장 점검 기준으로 대체</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">출처 주소·버전·체크섬: <a href="https://github.com/patrickdfg/sangmun/blob/main/음향/manuals/README.md" target="_blank" rel="noopener">음향/manuals/README.md</a>,
+      <a href="https://github.com/patrickdfg/sangmun/blob/main/조명/manuals/README.md" target="_blank" rel="noopener">조명/manuals/README.md</a></p>
+    <p style="font-size:13.5px;color:var(--muted)">원본 문서(저장소): <a href="https://github.com/patrickdfg/sangmun" target="_blank" rel="noopener">github.com/patrickdfg/sangmun</a> — README.md · 조명/README.md · 음향/README.md · 영상/README.md</p>
+  </section>
+
+  <footer class="ft">
+    상문 방송실 매뉴얼 · 저장소 문서를 브라우저에서 보기 쉽게 정리한 페이지입니다.<br>
+    내용의 원본은 저장소의 각 <code>README.md</code>이며, 장비 모델·설정값이 확인되면 그 문서를 먼저 고쳐 주세요.
+  </footer>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-cat]'));
+
+  function normalize(cat){
+    for (var i=0;i<tabs.length;i++){ if (tabs[i].getAttribute('data-cat') === cat) return cat; }
+    return 'all';
+  }
+
+  function show(cat, updateHash){
+    cat = normalize(cat);
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+    sections.forEach(function(s){
+      var c = s.getAttribute('data-cat');
+      var visible = (cat === 'all') || (c === cat) || (c === 'all-note');
+      s.classList.toggle('hidden', !visible);
+    });
+    if (updateHash) {
+      var h = (cat === 'all') ? '' : '#' + cat;
+      if (h) { if (window.history.replaceState) window.history.replaceState(null,'',h); else location.hash = h; }
+      else { if (window.history.replaceState) window.history.replaceState(null,'',location.pathname + location.search); }
+    }
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-cat'), true); });
+  });
+
+  document.querySelectorAll('[data-jump]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var cat = a.getAttribute('data-jump');
+      show(cat, true);
+      var target = document.getElementById(cat === 'lighting' ? 'lighting' : cat);
+      if (target) target.scrollIntoView({block:'start'});
+    });
+  });
+
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    var map = {lighting:'lighting', audio:'audio', video:'video', trouble:'trouble', quick:'trouble'};
+    show(map[h] || 'all', false);
+  }
+
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#','');
+    var map = {lighting:'lighting', audio:'audio', video:'video', trouble:'trouble', quick:'trouble'};
+    var cat = map[h];
+    if (cat) {
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+      sections.forEach(function(s){
+        var c = s.getAttribute('data-cat');
+        s.classList.toggle('hidden', !((cat === 'all') || (c === cat) || (c === 'all-note')));
+      });
+    } else {
+      show('all', false);
+    }
+  });
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
